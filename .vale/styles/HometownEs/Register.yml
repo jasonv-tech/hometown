@@ -1,0 +1,5 @@
+extends: existence
+message: "Usa tuteo en lugar de '%s'."
+level: error
+ignorecase: true
+tokens: ["usted", "ustedes"]

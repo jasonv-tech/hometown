@@ -1,0 +1,38 @@
+{
+    "entry": [
+        "resources/js/web-app.tsx!",
+        "resources/js/portal/main.tsx!",
+        "resources/js/site-chrome.tsx!",
+        "resources/js/admin/main.tsx!",
+        "resources/js/admin/pages/**/*.tsx!",
+        "tests/Vitest/**/*.{test,spec}.{ts,tsx}",
+        "tests/Playwright/**/*.spec.ts"
+    ],
+    "project": [
+        "resources/js/**/*.{ts,tsx}!"
+    ],
+    "rules": {
+        "files": "error",
+        "dependencies": "error",
+        "devDependencies": "error",
+        "unlisted": "error",
+        "binaries": "error",
+        "unresolved": "error",
+        "exports": "error",
+        "types": "error",
+        "nsExports": "error",
+        "nsTypes": "error",
+        "enumMembers": "error",
+        "duplicates": "error",
+        "optionalPeerDependencies": "error",
+        "catalog": "error"
+    },
+    "ignoreBinaries": [
+        "php"
+    ],
+    "ignoreDependencies": [
+        "@cspell/dict-es-es",
+        "laravel-vite-plugin",
+        "tailwindcss"
+    ]
+}

@@ -1,0 +1,35 @@
+---
+id: index
+title: Errores
+description: La forma de cada error y una página por código de error.
+sidebar_position: 1
+slug: /errors
+---
+
+Cada error responde con `Content-Type: application/problem+json` y los mismos campos:
+
+```json
+{
+  "type": "https://developers.wfskills.com/docs/errors/insufficient-credits",
+  "title": "Insufficient credits",
+  "status": 402,
+  "detail": "This request needs 10 credits; the balance is 0.",
+  "instance": "/v1/estimates",
+  "code": "insufficient_credits",
+  "param": null,
+  "request_id": "req_<id>"
+}
+```
+
+- `code` es estable. Léelo en tu código en vez de `title` o `detail`.
+- `type` enlaza con la página del código.
+- `param` nombra el parámetro o la cabecera con el problema, cuando lo hay.
+- `request_id` identifica la petición. Inclúyelo cuando escribas a soporte.
+
+Un error `validation_failed` también trae `errors`, con una entrada por cada parámetro que falló.
+
+## Códigos de error
+
+import ErrorList from '@site/src/components/ErrorList';
+
+<ErrorList />

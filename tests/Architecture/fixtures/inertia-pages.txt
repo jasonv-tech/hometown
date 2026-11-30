@@ -1,0 +1,3 @@
+# Shared form components kept under pages/; they move to features/ when a block touches them.
+page never rendered: admins/form
+page never rendered: listings/form

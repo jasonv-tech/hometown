@@ -1,0 +1,98 @@
+{
+  "version.label": {
+    "message": "Actual",
+    "description": "The label for version current"
+  },
+  "sidebar.guides.category.Estimates": {
+    "message": "Estimaciones",
+    "description": "The label for category 'Estimates' in sidebar 'guides'"
+  },
+  "sidebar.guides.category.Building on the API": {
+    "message": "Integrar la API",
+    "description": "The label for category 'Building on the API' in sidebar 'guides'"
+  },
+  "sidebar.guides.category.Errors": {
+    "message": "Errores",
+    "description": "The label for category 'Errors' in sidebar 'guides'"
+  },
+  "sidebar.reference.category.Estimates": {
+    "message": "Estimaciones",
+    "description": "The label for category 'Estimates' in sidebar 'reference'"
+  },
+  "sidebar.reference.category.Tasks": {
+    "message": "Trabajos",
+    "description": "The label for category 'Tasks' in sidebar 'reference'"
+  },
+  "sidebar.reference.category.Regions": {
+    "message": "Regiones",
+    "description": "The label for category 'Regions' in sidebar 'reference'"
+  },
+  "sidebar.reference.category.Usage": {
+    "message": "Uso",
+    "description": "The label for category 'Usage' in sidebar 'reference'"
+  },
+  "sidebar.reference.category.Balance": {
+    "message": "Saldo",
+    "description": "The label for category 'Balance' in sidebar 'reference'"
+  },
+  "sidebar.reference.category.Account": {
+    "message": "Cuenta",
+    "description": "The label for category 'Account' in sidebar 'reference'"
+  },
+  "sidebar.reference.doc.Estimate a job": {
+    "message": "Estimar un trabajo",
+    "description": "The label for the doc item 'Estimate a job' in sidebar 'reference', linking to the doc reference/create-estimate"
+  },
+  "sidebar.reference.doc.List estimates, newest first": {
+    "message": "Listar estimaciones, de la más reciente a la más antigua",
+    "description": "The label for the doc item 'List estimates, newest first' in sidebar 'reference', linking to the doc reference/list-estimates"
+  },
+  "sidebar.reference.doc.Get an estimate": {
+    "message": "Obtener una estimación",
+    "description": "The label for the doc item 'Get an estimate' in sidebar 'reference', linking to the doc reference/get-estimate"
+  },
+  "sidebar.reference.doc.Delete an estimate": {
+    "message": "Borrar una estimación",
+    "description": "The label for the doc item 'Delete an estimate' in sidebar 'reference', linking to the doc reference/delete-estimate"
+  },
+  "sidebar.reference.doc.Answer an estimate's question and estimate again": {
+    "message": "Responder la pregunta de una estimación y volver a estimar",
+    "description": "The label for the doc item 'Answer an estimate's question and estimate again' in sidebar 'reference', linking to the doc reference/follow-up-estimate"
+  },
+  "sidebar.reference.doc.The jobs that can be priced in a region": {
+    "message": "Los trabajos que se pueden cotizar en una región",
+    "description": "The label for the doc item 'The jobs that can be priced in a region' in sidebar 'reference', linking to the doc reference/list-tasks"
+  },
+  "sidebar.reference.doc.Regions, their currency, language and time zone": {
+    "message": "Regiones, con su moneda, idioma y zona horaria",
+    "description": "The label for the doc item 'Regions, their currency, language and time zone' in sidebar 'reference', linking to the doc reference/list-regions"
+  },
+  "sidebar.reference.doc.Requests, errors, credits and p95 latency, by day or route": {
+    "message": "Peticiones, errores, créditos y latencia p95, por día o ruta",
+    "description": "The label for the doc item 'Requests, errors, credits and p95 latency, by day or route' in sidebar 'reference', linking to the doc reference/get-usage"
+  },
+  "sidebar.reference.doc.Credits available, by lot": {
+    "message": "Créditos disponibles, por lote",
+    "description": "The label for the doc item 'Credits available, by lot' in sidebar 'reference', linking to the doc reference/get-balance"
+  },
+  "sidebar.reference.doc.The account and key making the call": {
+    "message": "La cuenta y la llave que hacen la llamada",
+    "description": "The label for the doc item 'The account and key making the call' in sidebar 'reference', linking to the doc reference/get-me"
+  },
+  "sidebar.guides.category.SDKs": {
+    "message": "SDKs",
+    "description": "The label for category 'SDKs' in sidebar 'guides'"
+  },
+  "sidebar.guides.category.Business API": {
+    "message": "Business API",
+    "description": "The label for category 'Business API' in sidebar 'guides'"
+  },
+  "sidebar.guides.category.Build a plugin": {
+    "message": "Crea un plugin",
+    "description": "The label for category 'Build a plugin' in sidebar 'guides'"
+  },
+  "sidebar.guides.category.Source code": {
+    "message": "Código fuente",
+    "description": "The label for category 'Source code' in sidebar 'guides'"
+  }
+}

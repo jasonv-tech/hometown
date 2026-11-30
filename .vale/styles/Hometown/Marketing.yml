@@ -1,0 +1,5 @@
+extends: existence
+message: "State the fact or the number instead of '%s'."
+level: error
+ignorecase: true
+tokens: ["seamless", "seamlessly", "robust", "powerful", "cutting-edge", "state-of-the-art", "world-class", "best-in-class", "revolutionary", "game-changer", "next-generation", "blazing", "effortless", "effortlessly", "magic", "magical", "supercharge", "unlock", "empower", "elevate", "leverage", "delve", "tapestry", "landscape", "journey", "holistic", "synergy", "unparalleled", "unleash", "reimagine"]

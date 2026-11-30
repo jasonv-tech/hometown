@@ -1,0 +1,4 @@
+extends: existence
+message: "Write dates in ISO 8601 (2026-10-05)."
+level: error
+raw: ["\\b(January|February|March|April|May|June|July|August|September|October|November|December) \\d{1,2}, \\d{4}\\b|\\b\\d{1,2}/\\d{1,2}/\\d{2,4}\\b"]

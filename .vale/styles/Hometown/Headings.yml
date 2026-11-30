@@ -1,0 +1,6 @@
+extends: existence
+message: "Use a business heading instead of '%s'."
+level: error
+ignorecase: true
+scope: heading
+tokens: ["what's left", "what's next", "wrapping up", "final thoughts", "tl;dr", "the bottom line", "why this matters", "let's", "deep dive", "under the hood", "key takeaways", "in a nutshell", "the good news"]

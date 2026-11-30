@@ -1,0 +1,42 @@
+{{>header}}
+
+{{#models}}
+{{#model}}
+{{^vendorExtensions.x-sdk-internal}}
+{{#vendorExtensions.x-sdk-doc}}
+{{#-first}}
+/**
+{{/-first}}
+ * {{{.}}}
+{{#-last}}
+ */
+{{/-last}}
+{{/vendorExtensions.x-sdk-doc}}
+{{#isEnum}}
+export type {{classname}} = {{#allowableValues}}{{#values}}'{{{.}}}'{{^-last}} | {{/-last}}{{/values}}{{/allowableValues}};
+{{/isEnum}}
+{{^isEnum}}
+{{#vendorExtensions.x-extensible-enum}}
+{{#-first}}export type {{classname}} ={{/-first}} | '{{{.}}}'{{#-last}} | (string & {});{{/-last}}
+{{/vendorExtensions.x-extensible-enum}}
+{{^vendorExtensions.x-extensible-enum}}
+export interface {{classname}} {
+{{#vars}}
+{{#vendorExtensions.x-sdk-doc}}
+{{#-first}}
+  /**
+{{/-first}}
+   * {{{.}}}
+{{#-last}}
+   */
+{{/-last}}
+{{/vendorExtensions.x-sdk-doc}}
+  readonly {{baseName}}{{^required}}?{{/required}}: {{>type}}{{#isNullable}} | null{{/isNullable}}{{^required}} | undefined{{/required}};
+{{/vars}}
+}
+{{/vendorExtensions.x-extensible-enum}}
+{{/isEnum}}
+
+{{/vendorExtensions.x-sdk-internal}}
+{{/model}}
+{{/models}}

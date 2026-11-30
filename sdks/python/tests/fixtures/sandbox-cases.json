@@ -1,0 +1,53 @@
+{
+  "$comment": "One case per sandbox input (https://developers.wfskills.com/docs/sandbox). A contract test sends input.text sandbox:<entry> with a test key and expects this outcome; an async case retrieves the estimate until it leaves processing.",
+  "cases": [
+    {
+      "entry": "priced",
+      "status": "priced"
+    },
+    {
+      "entry": "needs_detail",
+      "status": "needs_detail"
+    },
+    {
+      "entry": "unsupported",
+      "status": "unsupported"
+    },
+    {
+      "entry": "unclear",
+      "status": "unclear"
+    },
+    {
+      "entry": "rate_limited",
+      "error": "rate_limited",
+      "http": 429,
+      "retry_after": 17
+    },
+    {
+      "entry": "insufficient_credits",
+      "error": "insufficient_credits",
+      "http": 402
+    },
+    {
+      "entry": "content_rejected",
+      "error": "content_rejected",
+      "http": 422
+    },
+    {
+      "entry": "timeout",
+      "error": "model_unavailable",
+      "http": 503,
+      "retry_after": 2
+    },
+    {
+      "entry": "async",
+      "status": "processing",
+      "finishes_as": "priced"
+    },
+    {
+      "entry": "failed",
+      "status": "processing",
+      "finishes_as": "failed"
+    }
+  ]
+}

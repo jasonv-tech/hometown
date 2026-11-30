@@ -1,0 +1,22 @@
+# Exceptions only with a reason and an expiry, never for a high severity with a fixed version
+# published (standard Q12). Reasons in docs/decisions.md (E3 B1).
+
+[[IgnoredVulns]]
+id = "GHSA-2x45-7fc3-mxwq"
+ignoreUntil = 2027-01-07
+reason = "CVE-2025-45769 in firebase/php-jwt, medium (CVSS 6.5): weak HMAC keys; only RS256 tokens from Google and Apple are verified. 7.x is blocked by google/apiclient and laravel/socialite."
+
+[[IgnoredVulns]]
+id = "GHSA-vfj7-8cjw-p6xm"
+ignoreUntil = 2026-11-08
+reason = "braces 3.0.3, high, no fixed version published: stack exhaustion from attacker-supplied nested brace patterns. Development only, through markdownlint-cli2, over the repository's own globs. Thirty days, pending Abraham's signed ADR (standard Q12)."
+
+[[IgnoredVulns]]
+id = "GHSA-fgmj-fm8m-jvvx"
+ignoreUntil = 2027-01-07
+reason = "echarts 5.6.0, medium; the fix is 6.1.0, a major version that changes the admin charts. Upgraded in the block that next touches the charts."
+
+[[IgnoredVulns]]
+id = "GHSA-238p-pmpm-9mq7"
+ignoreUntil = 2027-01-07
+reason = "katex 0.16.47, low, development only through markdownlint-cli2; it renders math from the repository's own Markdown."

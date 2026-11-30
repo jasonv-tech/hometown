@@ -1,0 +1,26 @@
+{{>header}}
+
+namespace Hometown\Estimator\Resources;
+
+use Hometown\Estimator\Http\Transport;
+
+/** One property per resource. The client extends it. */
+abstract class ResourceSet
+{
+{{#apiInfo}}
+{{#apis}}
+{{#operations}}
+    public readonly {{classname}} ${{#operation}}{{#-first}}{{vendorExtensions.x-sdk-resource}}{{/-first}}{{/operation}};
+
+{{/operations}}
+{{/apis}}
+    public function __construct(Transport $transport)
+    {
+{{#apis}}
+{{#operations}}
+        $this->{{#operation}}{{#-first}}{{vendorExtensions.x-sdk-resource}}{{/-first}}{{/operation}} = new {{classname}}($transport);
+{{/operations}}
+{{/apis}}
+    }
+{{/apiInfo}}
+}

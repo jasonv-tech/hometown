@@ -1,0 +1,4 @@
+extends: existence
+message: "Name AI providers and models only on the subprocessor and bring-your-own-LLM pages."
+level: error
+tokens: ["OpenAI", "GPT", "DeepSeek", "Anthropic", "Gemini"]

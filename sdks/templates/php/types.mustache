@@ -1,0 +1,21 @@
+{{>header}}
+
+namespace Hometown\Estimator;
+
+/**
+ * The objects the API sends and receives, as array shapes with the keys of the wire. Import one into
+ * your own PHPDoc with: @phpstan-import-type Estimate from \Hometown\Estimator\Types
+ *
+{{#models}}
+{{#model}}
+{{^vendorExtensions.x-sdk-internal}}
+ * @phpstan-type {{classname}} array{
+{{#vars}}
+ *     {{baseName}}{{^required}}?{{/required}}: {{>type}}{{#isNullable}}|null{{/isNullable}},
+{{/vars}}
+ * }
+{{/vendorExtensions.x-sdk-internal}}
+{{/model}}
+{{/models}}
+ */
+final class Types {}

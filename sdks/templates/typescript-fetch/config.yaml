@@ -1,0 +1,25 @@
+# openapi-generator config for the TypeScript SDK. Only the files listed here are kept; the
+# runtime (transport, retries, errors, webhooks) is written by hand in sdks/typescript/src.
+generatorName: typescript-fetch
+additionalProperties:
+  modelPropertyNaming: original
+  enumPropertyNaming: original
+  supportsES6: true
+typeMappings:
+  DateTime: string
+  date: string
+modelNameMappings:
+  Record: StoredRecord
+files:
+  models.mustache:
+    templateType: SupportingFiles
+    destinationFilename: models.ts
+  resources.mustache:
+    templateType: SupportingFiles
+    destinationFilename: resources.ts
+  errors.mustache:
+    templateType: SupportingFiles
+    destinationFilename: errors.ts
+  version.mustache:
+    templateType: SupportingFiles
+    destinationFilename: version.ts

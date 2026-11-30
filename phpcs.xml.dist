@@ -1,0 +1,60 @@
+<?xml version="1.0"?>
+<ruleset name="Hometown">
+    <file>app</file>
+    <file>tests</file>
+    <file>routes</file>
+    <file>config</file>
+    <file>database</file>
+    <file>packages/hometown/intelligence/src</file>
+    <file>packages/hometown/intelligence/database</file>
+    <file>packages/hometown/intelligence/tests</file>
+    <file>packages/hometown/intelligence-stub/src</file>
+    <arg name="extensions" value="php"/>
+    <rule ref="SlevomatCodingStandard.Variables.UnusedVariable"/>
+    <rule ref="SlevomatCodingStandard.Variables.UselessVariable"/>
+    <rule ref="SlevomatCodingStandard.Functions.UnusedParameter">
+        <!-- Null objects, test doubles and the load test's estimator take a contract's arguments and ignore them on purpose. -->
+        <exclude-pattern>packages/hometown/intelligence-stub/src/Null/*</exclude-pattern>
+        <exclude-pattern>app/Services/Platform/LoadTestEstimator.php</exclude-pattern>
+        <exclude-pattern>tests/Feature/Community/Concerns/*</exclude-pattern>
+        <exclude-pattern>packages/hometown/intelligence-stub/src/Community/*</exclude-pattern>
+        <exclude-pattern>packages/hometown/intelligence/tests/Fixtures/*</exclude-pattern>
+        <exclude-pattern>tests/Support/Fakes/*</exclude-pattern>
+        <exclude-pattern>tests/Support/FakeBillingGateway.php</exclude-pattern>
+        <!-- Framework signatures a subclass must keep whole: JsonResource::toArray, CastsAttributes, Passport's client. -->
+        <exclude-pattern>app/Http/Resources/*</exclude-pattern>
+        <exclude-pattern>app/Casts/*</exclude-pattern>
+        <exclude-pattern>app/Models/Oauth/OauthClient.php</exclude-pattern>
+    </rule>
+    <rule ref="SlevomatCodingStandard.Functions.UnusedInheritedVariablePassedToClosure"/>
+    <rule ref="SlevomatCodingStandard.Exceptions.DeadCatch"/>
+    <rule ref="SlevomatCodingStandard.Commenting.EmptyComment"/>
+    <rule ref="SlevomatCodingStandard.Commenting.UselessFunctionDocComment"/>
+    <rule ref="SlevomatCodingStandard.Commenting.UselessInheritDocComment"/>
+    <rule ref="SlevomatCodingStandard.Commenting.DisallowCommentAfterCode"/>
+    <rule ref="SlevomatCodingStandard.Commenting.ForbiddenComments">
+        <properties>
+            <property name="forbiddenCommentPatterns" type="array">
+                <element value="~\b(TODO|FIXME|XXX|HACK)\b~i"/>
+                <element value="~\b\d{1,2}-(ene|feb|mar|abr|may|jun|jul|ago|sep|oct|nov|dic|jan|apr|aug|dec)-20\d\d\b~i"/>
+                <element value="~\b20\d\d-\d\d-\d\d\b~"/>
+            </property>
+        </properties>
+    </rule>
+    <rule ref="Squiz.PHP.CommentedOutCode"/>
+    <rule ref="SlevomatCodingStandard.Files.FileLength">
+        <properties><property name="maxLinesLength" value="400"/></properties>
+    </rule>
+    <rule ref="SlevomatCodingStandard.Classes.ClassLength">
+        <properties><property name="maxLinesLength" value="300"/></properties>
+    </rule>
+    <rule ref="SlevomatCodingStandard.Functions.FunctionLength">
+        <properties><property name="maxLinesLength" value="40"/></properties>
+    </rule>
+    <rule ref="SlevomatCodingStandard.Complexity.Cognitive">
+        <properties>
+            <property name="warningThreshold" value="10"/>
+            <property name="errorThreshold" value="10"/>
+        </properties>
+    </rule>
+</ruleset>

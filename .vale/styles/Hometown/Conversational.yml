@@ -1,0 +1,5 @@
+extends: existence
+message: "Remove the conversational phrase '%s'."
+level: error
+ignorecase: true
+tokens: ["great question", "dive in", "happy coding", "we are excited", "we're excited", "here's the thing", "without further ado", "buckle up", "in this guide, we", "we will walk", "let me", "that is it", "that's it", "and that is the point", "enjoy"]

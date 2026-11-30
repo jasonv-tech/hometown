@@ -1,0 +1,35 @@
+<?php
+
+declare(strict_types=1);
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    public function up(): void
+    {
+        Schema::create('job_referrals', function (Blueprint $table): void {
+            $table->bigIncrements('id');
+            $table->foreignId('appointment_id')->nullable()->constrained('appointments')->nullOnDelete();
+            $table->foreignId('from_user_id')->constrained('users')->cascadeOnDelete();
+            $table->foreignId('to_user_id')->nullable()->constrained('users')->nullOnDelete();
+            $table->enum('status', ['open', 'claimed', 'expired', 'cancelled'])->default('open');
+            $table->string('reason')->nullable();
+            $table->unsignedSmallInteger('commission_bps')->default(0);
+            $table->timestamp('expires_at')->nullable();
+            $table->timestamp('claimed_at')->nullable();
+            $table->timestamps();
+
+            $table->index(['status', 'expires_at']);
+            $table->index(['to_user_id', 'status']);
+            $table->index('from_user_id');
+        });
+    }
+
+    public function down(): void
+    {
+        Schema::dropIfExists('job_referrals');
+    }
+};

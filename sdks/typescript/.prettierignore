@@ -1,0 +1,7 @@
+# SPDX-FileCopyrightText: 2026 Hometown Workforce, LLC
+# SPDX-License-Identifier: FSL-1.1-MIT
+dist
+node_modules
+# Copied from the shared fixtures; markdownlint checks the Markdown.
+test/fixtures
+*.md

@@ -1,0 +1,6 @@
+extends: occurrence
+message: "Keep paragraphs at 5 sentences or fewer."
+level: error
+scope: paragraph
+max: 5
+token: "[.?!](?=\\s|$)"

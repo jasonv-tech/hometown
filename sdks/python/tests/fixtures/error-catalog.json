@@ -1,0 +1,185 @@
+{
+  "$comment": "The API contract's error catalog.",
+  "errors": [
+    {
+      "code": "api_key_expired",
+      "status": 401,
+      "title": "API key expired"
+    },
+    {
+      "code": "api_key_invalid",
+      "status": 401,
+      "title": "API key invalid"
+    },
+    {
+      "code": "api_key_missing",
+      "status": 401,
+      "title": "API key missing"
+    },
+    {
+      "code": "api_key_paused",
+      "status": 403,
+      "title": "API key paused"
+    },
+    {
+      "code": "api_key_revoked",
+      "status": 401,
+      "title": "API key revoked"
+    },
+    {
+      "code": "billing_profile_incomplete",
+      "status": 422,
+      "title": "Billing profile incomplete"
+    },
+    {
+      "code": "content_rejected",
+      "status": 422,
+      "title": "Content rejected"
+    },
+    {
+      "code": "daily_quota_reached",
+      "status": 429,
+      "title": "Daily quota reached"
+    },
+    {
+      "code": "event_not_redeliverable",
+      "status": 422,
+      "title": "Event not redeliverable"
+    },
+    {
+      "code": "idempotency_conflict",
+      "status": 409,
+      "title": "Idempotency conflict"
+    },
+    {
+      "code": "idempotency_key_reused",
+      "status": 422,
+      "title": "Idempotency key reused"
+    },
+    {
+      "code": "insufficient_credits",
+      "status": 402,
+      "title": "Insufficient credits"
+    },
+    {
+      "code": "internal_error",
+      "status": 500,
+      "title": "Internal error"
+    },
+    {
+      "code": "invalid_request",
+      "status": 400,
+      "title": "Invalid request"
+    },
+    {
+      "code": "ip_not_allowed",
+      "status": 403,
+      "title": "IP address not allowed"
+    },
+    {
+      "code": "method_not_allowed",
+      "status": 405,
+      "title": "Method not allowed"
+    },
+    {
+      "code": "model_unavailable",
+      "status": 503,
+      "title": "Estimator unavailable"
+    },
+    {
+      "code": "monthly_cap_reached",
+      "status": 402,
+      "title": "Monthly cap reached"
+    },
+    {
+      "code": "not_found",
+      "status": 404,
+      "title": "Not found"
+    },
+    {
+      "code": "pack_unknown",
+      "status": 422,
+      "title": "Unknown pack"
+    },
+    {
+      "code": "payload_too_large",
+      "status": 413,
+      "title": "Payload too large"
+    },
+    {
+      "code": "plan_active",
+      "status": 409,
+      "title": "Plan already active"
+    },
+    {
+      "code": "rate_limited",
+      "status": 429,
+      "title": "Rate limited"
+    },
+    {
+      "code": "records_cap_reached",
+      "status": 422,
+      "title": "Records cap reached"
+    },
+    {
+      "code": "sandbox_daily_cap_reached",
+      "status": 429,
+      "title": "Sandbox daily cap reached"
+    },
+    {
+      "code": "sandbox_input_on_live",
+      "status": 422,
+      "title": "Sandbox input on a live key"
+    },
+    {
+      "code": "scope_missing",
+      "status": 403,
+      "title": "Scope missing"
+    },
+    {
+      "code": "service_unavailable",
+      "status": 503,
+      "title": "Service unavailable"
+    },
+    {
+      "code": "tenant_suspended",
+      "status": 403,
+      "title": "Account suspended"
+    },
+    {
+      "code": "terms_not_accepted",
+      "status": 403,
+      "title": "Terms not accepted"
+    },
+    {
+      "code": "test_key_on_live_route",
+      "status": 403,
+      "title": "Live key required"
+    },
+    {
+      "code": "unsupported_in_region",
+      "status": 422,
+      "title": "Unsupported in region"
+    },
+    {
+      "code": "unsupported_media_type",
+      "status": 415,
+      "title": "Unsupported media type"
+    },
+    {
+      "code": "validation_failed",
+      "status": 422,
+      "title": "Validation failed"
+    },
+    {
+      "code": "webhook_endpoint_limit",
+      "status": 422,
+      "title": "Webhook endpoint limit reached"
+    },
+    {
+      "code": "webhook_url_rejected",
+      "status": 422,
+      "title": "Webhook URL rejected"
+    }
+  ]
+}

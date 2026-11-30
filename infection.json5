@@ -1,0 +1,13 @@
+{
+    "$schema": "vendor/infection/infection/resources/schema.json",
+    "source": {
+        "directories": [
+            "app/Services/Platform",
+            "app/Services/Pricing"
+        ]
+    },
+    "minMsi": 80,
+    "minCoveredMsi": 90,
+    "testFrameworkOptions": "--testsuite=Unit,Feature,Intelligence",
+    "initialTestsPhpOptions": "-d memory_limit=2G -d pcov.enabled=1"
+}

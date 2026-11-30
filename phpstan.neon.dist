@@ -1,0 +1,87 @@
+includes:
+  - vendor/larastan/larastan/extension.neon
+  - vendor/phpstan/phpstan-strict-rules/rules.neon
+  - vendor/phpstan/phpstan-deprecation-rules/rules.neon
+  - vendor/phpstan/phpstan-phpunit/extension.neon
+  - vendor/phpstan/phpstan-phpunit/rules.neon
+  - vendor/shipmonk/dead-code-detector/rules.neon
+  - vendor/tomasvotruba/cognitive-complexity/config/extension.neon
+  - vendor/tomasvotruba/type-coverage/config/extension.neon
+  - phar://phpstan.phar/conf/bleedingEdge.neon
+parameters:
+  # Laravel declares builder, request and response methods as static mixins; calling them on an
+  # instance is how the framework is used, so this one strict rule reports only false positives.
+  strictRules:
+    dynamicCallOnStaticMethod: false
+  level: 10
+  # A middleware's $next: the rest of the stack, which answers the request.
+  typeAliases:
+    Next: 'Closure(Illuminate\Http\Request): Symfony\Component\HttpFoundation\Response'
+  phpVersion: 80400
+  paths: [app, bootstrap, config, database, routes, tests, packages/hometown/intelligence/src, packages/hometown/intelligence/database, packages/hometown/intelligence/tests, packages/hometown/intelligence-stub/src]
+  excludePaths:
+    - bootstrap/cache
+  treatPhpDocTypesAsCertain: false
+  checkUninitializedProperties: true
+  checkBenevolentUnionTypes: true
+  checkMissingCallableSignature: true
+  checkTooWideReturnTypesInProtectedAndPublicMethods: true
+  checkMissingOverrideMethodAttribute: true
+  checkDynamicProperties: true
+  reportAnyTypeWideningInVarTag: true
+  reportWrongPhpDocTypeInVarTag: true
+  reportPossiblyNonexistentGeneralArrayOffset: true
+  reportPossiblyNonexistentConstantArrayOffset: true
+  reportAlwaysTrueInLastCondition: true
+  reportUnmatchedIgnoredErrors: true
+  ignoreErrors:
+    # Inertia renders its root view by the name in HandleInertiaRequests::$rootView, which no view collector reads.
+    -
+      identifier: larastan.unusedViews
+      path: resources/views/admin-v2.blade.php
+  checkModelProperties: true
+  parseModelCastsMethod: true
+  checkModelMethodVisibility: true
+  checkUnusedViews: true
+  checkMissingTranslations: true
+  checkConfigTypes: true
+  checkAuthCallsWhenInRequestScope: true
+  checkJobSerializesModels: true
+  checkDispatchInTransactionAfterCommit: true
+  noUnnecessaryEnumerableToArrayCalls: true
+  shipmonkDeadCode:
+    detect:
+      deadMethods: true
+      deadConstants: true
+      deadEnumCases: true
+      deadProperties:
+        neverRead: true
+        neverWritten: true
+    reportTransitivelyDeadMethodAsSeparateError: true
+    usageExcluders:
+      tests:
+        enabled: true
+      usageOverMixed:
+        enabled: true
+  type_coverage:
+    return: 100
+    param: 100
+    property: 100
+    constant: 100
+    declare: 100
+  cognitive_complexity:
+    function: 10
+    class: 50
+services:
+  -
+    class: Tests\PHPStan\ContainerUsageProvider
+    tags:
+      - shipmonk.deadCode.memberUsageProvider
+  -
+    class: Tests\PHPStan\BladeUsageProvider
+    tags:
+      - shipmonk.deadCode.memberUsageProvider
+  -
+    class: Tests\PHPStan\FrameworkWiringUsageProvider
+    tags:
+      - shipmonk.deadCode.memberUsageProvider

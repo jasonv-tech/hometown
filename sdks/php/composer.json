@@ -1,0 +1,51 @@
+{
+    "name": "hometown/estimator",
+    "description": "Price home-service jobs from text, photos or a conversation with the Hometown Estimate API.",
+    "type": "library",
+    "license": "FSL-1.1-MIT",
+    "authors": [{ "name": "Hometown Workforce, LLC" }],
+    "keywords": ["hometown", "estimate", "home services", "pricing", "api"],
+    "homepage": "https://developers.wfskills.com/docs/sdks/php",
+    "support": { "docs": "https://developers.wfskills.com/docs/sdks/php" },
+    "require": {
+        "php": "^8.2",
+        "ext-curl": "*",
+        "ext-json": "*"
+    },
+    "require-dev": {
+        "laravel/pint": "1.32.1",
+        "phpstan/phpstan": "2.2.16",
+        "phpstan/phpstan-deprecation-rules": "2.0.5",
+        "phpstan/phpstan-phpunit": "2.0.19",
+        "phpstan/phpstan-strict-rules": "2.0.12",
+        "phpunit/phpunit": "11.5.57",
+        "rector/rector": "2.6.7",
+        "shipmonk/composer-dependency-analyser": "1.8.4",
+        "shipmonk/dead-code-detector": "1.4.2",
+        "slevomat/coding-standard": "8.31.1",
+        "squizlabs/php_codesniffer": "4.0.4",
+        "tomasvotruba/cognitive-complexity": "1.2.0",
+        "tomasvotruba/type-coverage": "2.4.0"
+    },
+    "autoload": {
+        "psr-4": { "Hometown\\Estimator\\": "src/" }
+    },
+    "autoload-dev": {
+        "psr-4": { "Hometown\\Estimator\\Tests\\": "tests/" }
+    },
+    "config": {
+        "sort-packages": true,
+        "allow-plugins": { "dealerdirect/phpcodesniffer-composer-installer": true }
+    },
+    "scripts": {
+        "test": "phpunit",
+        "lint": [
+            "@composer validate --strict",
+            "phpstan analyse --no-progress",
+            "pint --test",
+            "phpcs",
+            "rector --dry-run --no-progress-bar",
+            "composer-dependency-analyser"
+        ]
+    }
+}

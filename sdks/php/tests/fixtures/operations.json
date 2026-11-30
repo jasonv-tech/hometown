@@ -1,0 +1,945 @@
+{
+  "$comment": "Every operation of the API contract and the SDK method that calls it.",
+  "operations": [
+    {
+      "resource": "estimates",
+      "resource_snake": "estimates",
+      "method": "create",
+      "method_snake": "create",
+      "http": "POST",
+      "path": "/estimates",
+      "path_params": [],
+      "body": "required",
+      "idempotent": true,
+      "answers": "object"
+    },
+    {
+      "resource": "estimates",
+      "resource_snake": "estimates",
+      "method": "list",
+      "method_snake": "list",
+      "http": "GET",
+      "path": "/estimates",
+      "path_params": [],
+      "body": "none",
+      "idempotent": false,
+      "answers": "object"
+    },
+    {
+      "resource": "estimates",
+      "resource_snake": "estimates",
+      "method": "retrieve",
+      "method_snake": "retrieve",
+      "http": "GET",
+      "path": "/estimates/{id}",
+      "path_params": [
+        "id"
+      ],
+      "body": "none",
+      "idempotent": false,
+      "answers": "object"
+    },
+    {
+      "resource": "estimates",
+      "resource_snake": "estimates",
+      "method": "delete",
+      "method_snake": "delete",
+      "http": "DELETE",
+      "path": "/estimates/{id}",
+      "path_params": [
+        "id"
+      ],
+      "body": "none",
+      "idempotent": false,
+      "answers": "nothing"
+    },
+    {
+      "resource": "estimates",
+      "resource_snake": "estimates",
+      "method": "followUp",
+      "method_snake": "follow_up",
+      "http": "POST",
+      "path": "/estimates/{id}/follow-up",
+      "path_params": [
+        "id"
+      ],
+      "body": "required",
+      "idempotent": true,
+      "answers": "object"
+    },
+    {
+      "resource": "tasks",
+      "resource_snake": "tasks",
+      "method": "list",
+      "method_snake": "list",
+      "http": "GET",
+      "path": "/tasks",
+      "path_params": [],
+      "body": "none",
+      "idempotent": false,
+      "answers": "object"
+    },
+    {
+      "resource": "regions",
+      "resource_snake": "regions",
+      "method": "list",
+      "method_snake": "list",
+      "http": "GET",
+      "path": "/regions",
+      "path_params": [],
+      "body": "none",
+      "idempotent": false,
+      "answers": "object"
+    },
+    {
+      "resource": "usage",
+      "resource_snake": "usage",
+      "method": "retrieve",
+      "method_snake": "retrieve",
+      "http": "GET",
+      "path": "/usage",
+      "path_params": [],
+      "body": "none",
+      "idempotent": false,
+      "answers": "object"
+    },
+    {
+      "resource": "balance",
+      "resource_snake": "balance",
+      "method": "retrieve",
+      "method_snake": "retrieve",
+      "http": "GET",
+      "path": "/balance",
+      "path_params": [],
+      "body": "none",
+      "idempotent": false,
+      "answers": "object"
+    },
+    {
+      "resource": "account",
+      "resource_snake": "account",
+      "method": "retrieve",
+      "method_snake": "retrieve",
+      "http": "GET",
+      "path": "/me",
+      "path_params": [],
+      "body": "none",
+      "idempotent": false,
+      "answers": "object"
+    },
+    {
+      "resource": "webhookEndpoints",
+      "resource_snake": "webhook_endpoints",
+      "method": "list",
+      "method_snake": "list",
+      "http": "GET",
+      "path": "/webhook_endpoints",
+      "path_params": [],
+      "body": "none",
+      "idempotent": false,
+      "answers": "object"
+    },
+    {
+      "resource": "webhookEndpoints",
+      "resource_snake": "webhook_endpoints",
+      "method": "create",
+      "method_snake": "create",
+      "http": "POST",
+      "path": "/webhook_endpoints",
+      "path_params": [],
+      "body": "required",
+      "idempotent": false,
+      "answers": "object"
+    },
+    {
+      "resource": "webhookEndpoints",
+      "resource_snake": "webhook_endpoints",
+      "method": "retrieve",
+      "method_snake": "retrieve",
+      "http": "GET",
+      "path": "/webhook_endpoints/{id}",
+      "path_params": [
+        "id"
+      ],
+      "body": "none",
+      "idempotent": false,
+      "answers": "object"
+    },
+    {
+      "resource": "webhookEndpoints",
+      "resource_snake": "webhook_endpoints",
+      "method": "update",
+      "method_snake": "update",
+      "http": "PATCH",
+      "path": "/webhook_endpoints/{id}",
+      "path_params": [
+        "id"
+      ],
+      "body": "required",
+      "idempotent": false,
+      "answers": "object"
+    },
+    {
+      "resource": "webhookEndpoints",
+      "resource_snake": "webhook_endpoints",
+      "method": "delete",
+      "method_snake": "delete",
+      "http": "DELETE",
+      "path": "/webhook_endpoints/{id}",
+      "path_params": [
+        "id"
+      ],
+      "body": "none",
+      "idempotent": false,
+      "answers": "nothing"
+    },
+    {
+      "resource": "webhookEndpoints",
+      "resource_snake": "webhook_endpoints",
+      "method": "rotateSecret",
+      "method_snake": "rotate_secret",
+      "http": "POST",
+      "path": "/webhook_endpoints/{id}/rotate_secret",
+      "path_params": [
+        "id"
+      ],
+      "body": "none",
+      "idempotent": false,
+      "answers": "object"
+    },
+    {
+      "resource": "webhookEndpoints",
+      "resource_snake": "webhook_endpoints",
+      "method": "test",
+      "method_snake": "test",
+      "http": "POST",
+      "path": "/webhook_endpoints/{id}/test",
+      "path_params": [
+        "id"
+      ],
+      "body": "none",
+      "idempotent": false,
+      "answers": "object"
+    },
+    {
+      "resource": "events",
+      "resource_snake": "events",
+      "method": "list",
+      "method_snake": "list",
+      "http": "GET",
+      "path": "/events",
+      "path_params": [],
+      "body": "none",
+      "idempotent": false,
+      "answers": "object"
+    },
+    {
+      "resource": "events",
+      "resource_snake": "events",
+      "method": "retrieve",
+      "method_snake": "retrieve",
+      "http": "GET",
+      "path": "/events/{id}",
+      "path_params": [
+        "id"
+      ],
+      "body": "none",
+      "idempotent": false,
+      "answers": "object"
+    },
+    {
+      "resource": "events",
+      "resource_snake": "events",
+      "method": "redeliver",
+      "method_snake": "redeliver",
+      "http": "POST",
+      "path": "/events/{id}/redeliver",
+      "path_params": [
+        "id"
+      ],
+      "body": "optional",
+      "idempotent": false,
+      "answers": "object"
+    },
+    {
+      "resource": "customers",
+      "resource_snake": "customers",
+      "method": "list",
+      "method_snake": "list",
+      "http": "GET",
+      "path": "/customers",
+      "path_params": [],
+      "body": "none",
+      "idempotent": false,
+      "answers": "object"
+    },
+    {
+      "resource": "customers",
+      "resource_snake": "customers",
+      "method": "create",
+      "method_snake": "create",
+      "http": "POST",
+      "path": "/customers",
+      "path_params": [],
+      "body": "required",
+      "idempotent": true,
+      "answers": "object"
+    },
+    {
+      "resource": "customers",
+      "resource_snake": "customers",
+      "method": "retrieve",
+      "method_snake": "retrieve",
+      "http": "GET",
+      "path": "/customers/{id}",
+      "path_params": [
+        "id"
+      ],
+      "body": "none",
+      "idempotent": false,
+      "answers": "object"
+    },
+    {
+      "resource": "customers",
+      "resource_snake": "customers",
+      "method": "update",
+      "method_snake": "update",
+      "http": "PATCH",
+      "path": "/customers/{id}",
+      "path_params": [
+        "id"
+      ],
+      "body": "required",
+      "idempotent": false,
+      "answers": "object"
+    },
+    {
+      "resource": "customers",
+      "resource_snake": "customers",
+      "method": "delete",
+      "method_snake": "delete",
+      "http": "DELETE",
+      "path": "/customers/{id}",
+      "path_params": [
+        "id"
+      ],
+      "body": "none",
+      "idempotent": false,
+      "answers": "nothing"
+    },
+    {
+      "resource": "customers",
+      "resource_snake": "customers",
+      "method": "listEstimates",
+      "method_snake": "list_estimates",
+      "http": "GET",
+      "path": "/customers/{id}/estimates",
+      "path_params": [
+        "id"
+      ],
+      "body": "none",
+      "idempotent": false,
+      "answers": "object"
+    },
+    {
+      "resource": "records",
+      "resource_snake": "records",
+      "method": "list",
+      "method_snake": "list",
+      "http": "GET",
+      "path": "/records/{collection}",
+      "path_params": [
+        "collection"
+      ],
+      "body": "none",
+      "idempotent": false,
+      "answers": "object"
+    },
+    {
+      "resource": "records",
+      "resource_snake": "records",
+      "method": "retrieve",
+      "method_snake": "retrieve",
+      "http": "GET",
+      "path": "/records/{collection}/{id}",
+      "path_params": [
+        "collection",
+        "id"
+      ],
+      "body": "none",
+      "idempotent": false,
+      "answers": "object"
+    },
+    {
+      "resource": "records",
+      "resource_snake": "records",
+      "method": "put",
+      "method_snake": "put",
+      "http": "PUT",
+      "path": "/records/{collection}/{id}",
+      "path_params": [
+        "collection",
+        "id"
+      ],
+      "body": "required",
+      "idempotent": false,
+      "answers": "object"
+    },
+    {
+      "resource": "records",
+      "resource_snake": "records",
+      "method": "delete",
+      "method_snake": "delete",
+      "http": "DELETE",
+      "path": "/records/{collection}/{id}",
+      "path_params": [
+        "collection",
+        "id"
+      ],
+      "body": "none",
+      "idempotent": false,
+      "answers": "nothing"
+    },
+    {
+      "resource": "billing",
+      "resource_snake": "billing",
+      "method": "createCheckout",
+      "method_snake": "create_checkout",
+      "http": "POST",
+      "path": "/billing/checkout",
+      "path_params": [],
+      "body": "required",
+      "idempotent": true,
+      "answers": "object"
+    },
+    {
+      "resource": "jobs",
+      "resource_snake": "jobs",
+      "method": "list",
+      "method_snake": "list",
+      "http": "GET",
+      "path": "/jobs",
+      "path_params": [],
+      "body": "none",
+      "idempotent": false,
+      "answers": "object"
+    },
+    {
+      "resource": "jobs",
+      "resource_snake": "jobs",
+      "method": "create",
+      "method_snake": "create",
+      "http": "POST",
+      "path": "/jobs",
+      "path_params": [],
+      "body": "required",
+      "idempotent": false,
+      "answers": "object"
+    },
+    {
+      "resource": "jobs",
+      "resource_snake": "jobs",
+      "method": "retrieve",
+      "method_snake": "retrieve",
+      "http": "GET",
+      "path": "/jobs/{id}",
+      "path_params": [
+        "id"
+      ],
+      "body": "none",
+      "idempotent": false,
+      "answers": "object"
+    },
+    {
+      "resource": "jobs",
+      "resource_snake": "jobs",
+      "method": "update",
+      "method_snake": "update",
+      "http": "PATCH",
+      "path": "/jobs/{id}",
+      "path_params": [
+        "id"
+      ],
+      "body": "required",
+      "idempotent": false,
+      "answers": "object"
+    },
+    {
+      "resource": "jobs",
+      "resource_snake": "jobs",
+      "method": "listPhotos",
+      "method_snake": "list_photos",
+      "http": "GET",
+      "path": "/jobs/{id}/photos",
+      "path_params": [
+        "id"
+      ],
+      "body": "none",
+      "idempotent": false,
+      "answers": "object"
+    },
+    {
+      "resource": "contractorEstimates",
+      "resource_snake": "contractor_estimates",
+      "method": "list",
+      "method_snake": "list",
+      "http": "GET",
+      "path": "/contractor-estimates",
+      "path_params": [],
+      "body": "none",
+      "idempotent": false,
+      "answers": "object"
+    },
+    {
+      "resource": "contractorEstimates",
+      "resource_snake": "contractor_estimates",
+      "method": "create",
+      "method_snake": "create",
+      "http": "POST",
+      "path": "/contractor-estimates",
+      "path_params": [],
+      "body": "required",
+      "idempotent": false,
+      "answers": "object"
+    },
+    {
+      "resource": "contractorEstimates",
+      "resource_snake": "contractor_estimates",
+      "method": "retrieve",
+      "method_snake": "retrieve",
+      "http": "GET",
+      "path": "/contractor-estimates/{id}",
+      "path_params": [
+        "id"
+      ],
+      "body": "none",
+      "idempotent": false,
+      "answers": "object"
+    },
+    {
+      "resource": "invoices",
+      "resource_snake": "invoices",
+      "method": "list",
+      "method_snake": "list",
+      "http": "GET",
+      "path": "/invoices",
+      "path_params": [],
+      "body": "none",
+      "idempotent": false,
+      "answers": "object"
+    },
+    {
+      "resource": "invoices",
+      "resource_snake": "invoices",
+      "method": "retrieve",
+      "method_snake": "retrieve",
+      "http": "GET",
+      "path": "/invoices/{id}",
+      "path_params": [
+        "id"
+      ],
+      "body": "none",
+      "idempotent": false,
+      "answers": "object"
+    },
+    {
+      "resource": "receipts",
+      "resource_snake": "receipts",
+      "method": "list",
+      "method_snake": "list",
+      "http": "GET",
+      "path": "/receipts",
+      "path_params": [],
+      "body": "none",
+      "idempotent": false,
+      "answers": "object"
+    },
+    {
+      "resource": "mileage",
+      "resource_snake": "mileage",
+      "method": "list",
+      "method_snake": "list",
+      "http": "GET",
+      "path": "/mileage",
+      "path_params": [],
+      "body": "none",
+      "idempotent": false,
+      "answers": "object"
+    },
+    {
+      "resource": "availability",
+      "resource_snake": "availability",
+      "method": "retrieve",
+      "method_snake": "retrieve",
+      "http": "GET",
+      "path": "/availability",
+      "path_params": [],
+      "body": "none",
+      "idempotent": false,
+      "answers": "object"
+    },
+    {
+      "resource": "availability",
+      "resource_snake": "availability",
+      "method": "put",
+      "method_snake": "put",
+      "http": "PUT",
+      "path": "/availability",
+      "path_params": [],
+      "body": "required",
+      "idempotent": false,
+      "answers": "object"
+    },
+    {
+      "resource": "appointments",
+      "resource_snake": "appointments",
+      "method": "list",
+      "method_snake": "list",
+      "http": "GET",
+      "path": "/appointments",
+      "path_params": [],
+      "body": "none",
+      "idempotent": false,
+      "answers": "object"
+    },
+    {
+      "resource": "appointments",
+      "resource_snake": "appointments",
+      "method": "create",
+      "method_snake": "create",
+      "http": "POST",
+      "path": "/appointments",
+      "path_params": [],
+      "body": "required",
+      "idempotent": false,
+      "answers": "object"
+    },
+    {
+      "resource": "appointments",
+      "resource_snake": "appointments",
+      "method": "retrieve",
+      "method_snake": "retrieve",
+      "http": "GET",
+      "path": "/appointments/{id}",
+      "path_params": [
+        "id"
+      ],
+      "body": "none",
+      "idempotent": false,
+      "answers": "object"
+    },
+    {
+      "resource": "appointments",
+      "resource_snake": "appointments",
+      "method": "update",
+      "method_snake": "update",
+      "http": "PATCH",
+      "path": "/appointments/{id}",
+      "path_params": [
+        "id"
+      ],
+      "body": "none",
+      "idempotent": false,
+      "answers": "object"
+    },
+    {
+      "resource": "appointments",
+      "resource_snake": "appointments",
+      "method": "cancel",
+      "method_snake": "cancel",
+      "http": "DELETE",
+      "path": "/appointments/{id}",
+      "path_params": [
+        "id"
+      ],
+      "body": "none",
+      "idempotent": false,
+      "answers": "nothing"
+    },
+    {
+      "resource": "blockOffs",
+      "resource_snake": "block_offs",
+      "method": "list",
+      "method_snake": "list",
+      "http": "GET",
+      "path": "/block-offs",
+      "path_params": [],
+      "body": "none",
+      "idempotent": false,
+      "answers": "object"
+    },
+    {
+      "resource": "blockOffs",
+      "resource_snake": "block_offs",
+      "method": "create",
+      "method_snake": "create",
+      "http": "POST",
+      "path": "/block-offs",
+      "path_params": [],
+      "body": "required",
+      "idempotent": false,
+      "answers": "object"
+    },
+    {
+      "resource": "blockOffs",
+      "resource_snake": "block_offs",
+      "method": "delete",
+      "method_snake": "delete",
+      "http": "DELETE",
+      "path": "/block-offs/{id}",
+      "path_params": [
+        "id"
+      ],
+      "body": "none",
+      "idempotent": false,
+      "answers": "nothing"
+    },
+    {
+      "resource": "threads",
+      "resource_snake": "threads",
+      "method": "list",
+      "method_snake": "list",
+      "http": "GET",
+      "path": "/threads",
+      "path_params": [],
+      "body": "none",
+      "idempotent": false,
+      "answers": "object"
+    },
+    {
+      "resource": "threads",
+      "resource_snake": "threads",
+      "method": "listMessages",
+      "method_snake": "list_messages",
+      "http": "GET",
+      "path": "/threads/{id}/messages",
+      "path_params": [
+        "id"
+      ],
+      "body": "none",
+      "idempotent": false,
+      "answers": "object"
+    },
+    {
+      "resource": "threads",
+      "resource_snake": "threads",
+      "method": "sendMessage",
+      "method_snake": "send_message",
+      "http": "POST",
+      "path": "/threads/{id}/messages",
+      "path_params": [
+        "id"
+      ],
+      "body": "required",
+      "idempotent": false,
+      "answers": "object"
+    },
+    {
+      "resource": "reviews",
+      "resource_snake": "reviews",
+      "method": "listGoogle",
+      "method_snake": "list_google",
+      "http": "GET",
+      "path": "/reviews/google",
+      "path_params": [],
+      "body": "none",
+      "idempotent": false,
+      "answers": "object"
+    },
+    {
+      "resource": "profile",
+      "resource_snake": "profile",
+      "method": "retrieve",
+      "method_snake": "retrieve",
+      "http": "GET",
+      "path": "/profile",
+      "path_params": [],
+      "body": "none",
+      "idempotent": false,
+      "answers": "object"
+    },
+    {
+      "resource": "profile",
+      "resource_snake": "profile",
+      "method": "update",
+      "method_snake": "update",
+      "http": "PATCH",
+      "path": "/profile",
+      "path_params": [],
+      "body": "required",
+      "idempotent": false,
+      "answers": "object"
+    },
+    {
+      "resource": "feed",
+      "resource_snake": "feed",
+      "method": "list",
+      "method_snake": "list",
+      "http": "GET",
+      "path": "/feed",
+      "path_params": [],
+      "body": "none",
+      "idempotent": false,
+      "answers": "object"
+    },
+    {
+      "resource": "feed",
+      "resource_snake": "feed",
+      "method": "createPost",
+      "method_snake": "create_post",
+      "http": "POST",
+      "path": "/feed/posts",
+      "path_params": [],
+      "body": "required",
+      "idempotent": false,
+      "answers": "object"
+    },
+    {
+      "resource": "feed",
+      "resource_snake": "feed",
+      "method": "retrievePost",
+      "method_snake": "retrieve_post",
+      "http": "GET",
+      "path": "/feed/posts/{id}",
+      "path_params": [
+        "id"
+      ],
+      "body": "none",
+      "idempotent": false,
+      "answers": "object"
+    },
+    {
+      "resource": "feed",
+      "resource_snake": "feed",
+      "method": "deletePost",
+      "method_snake": "delete_post",
+      "http": "DELETE",
+      "path": "/feed/posts/{id}",
+      "path_params": [
+        "id"
+      ],
+      "body": "none",
+      "idempotent": false,
+      "answers": "nothing"
+    },
+    {
+      "resource": "feed",
+      "resource_snake": "feed",
+      "method": "react",
+      "method_snake": "react",
+      "http": "POST",
+      "path": "/feed/posts/{id}/reactions",
+      "path_params": [
+        "id"
+      ],
+      "body": "required",
+      "idempotent": false,
+      "answers": "object"
+    },
+    {
+      "resource": "feed",
+      "resource_snake": "feed",
+      "method": "removeReaction",
+      "method_snake": "remove_reaction",
+      "http": "DELETE",
+      "path": "/feed/posts/{id}/reactions/{kind}",
+      "path_params": [
+        "id",
+        "kind"
+      ],
+      "body": "none",
+      "idempotent": false,
+      "answers": "nothing"
+    },
+    {
+      "resource": "connections",
+      "resource_snake": "connections",
+      "method": "list",
+      "method_snake": "list",
+      "http": "GET",
+      "path": "/connections",
+      "path_params": [],
+      "body": "none",
+      "idempotent": false,
+      "answers": "object"
+    },
+    {
+      "resource": "referrals",
+      "resource_snake": "referrals",
+      "method": "list",
+      "method_snake": "list",
+      "http": "GET",
+      "path": "/referrals",
+      "path_params": [],
+      "body": "none",
+      "idempotent": false,
+      "answers": "object"
+    },
+    {
+      "resource": "referrals",
+      "resource_snake": "referrals",
+      "method": "create",
+      "method_snake": "create",
+      "http": "POST",
+      "path": "/referrals",
+      "path_params": [],
+      "body": "required",
+      "idempotent": false,
+      "answers": "object"
+    },
+    {
+      "resource": "referrals",
+      "resource_snake": "referrals",
+      "method": "accept",
+      "method_snake": "accept",
+      "http": "POST",
+      "path": "/referrals/{id}/accept",
+      "path_params": [
+        "id"
+      ],
+      "body": "none",
+      "idempotent": false,
+      "answers": "object"
+    },
+    {
+      "resource": "app",
+      "resource_snake": "app",
+      "method": "disconnect",
+      "method_snake": "disconnect",
+      "http": "POST",
+      "path": "/app/disconnect",
+      "path_params": [],
+      "body": "none",
+      "idempotent": false,
+      "answers": "nothing"
+    },
+    {
+      "resource": "plugins",
+      "resource_snake": "plugins",
+      "method": "listInstalls",
+      "method_snake": "list_installs",
+      "http": "GET",
+      "path": "/plugins/{id}/installs",
+      "path_params": [
+        "id"
+      ],
+      "body": "none",
+      "idempotent": false,
+      "answers": "object"
+    },
+    {
+      "resource": "plugins",
+      "resource_snake": "plugins",
+      "method": "submitVersion",
+      "method_snake": "submit_version",
+      "http": "POST",
+      "path": "/plugins/{id}/submissions",
+      "path_params": [
+        "id"
+      ],
+      "body": "required",
+      "idempotent": false,
+      "answers": "object"
+    }
+  ]
+}

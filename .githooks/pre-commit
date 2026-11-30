@@ -1,0 +1,17 @@
+#!/bin/sh
+#
+# Refuses a commit that stages a secret. Enable it once per clone:
+#
+#   git config core.hooksPath .githooks
+#
+# Runs gitleaks on the staged changes only, with the repository's rules
+# (.gitleaks.toml). Install gitleaks with `brew install gitleaks`.
+
+if ! command -v gitleaks >/dev/null 2>&1; then
+    echo "pre-commit: gitleaks is not installed (brew install gitleaks); refusing to commit unscanned changes." >&2
+    exit 1
+fi
+
+root="$(git rev-parse --show-toplevel)"
+
+exec gitleaks git --staged --redact --no-banner --config "$root/.gitleaks.toml" "$root"

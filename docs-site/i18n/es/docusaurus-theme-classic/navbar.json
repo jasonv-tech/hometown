@@ -1,0 +1,34 @@
+{
+  "title": {
+    "message": "API de estimaciones",
+    "description": "The title in the navbar"
+  },
+  "logo.alt": {
+    "message": "Hometown Workforce",
+    "description": "The alt text of navbar logo"
+  },
+  "item.label.Guides": {
+    "message": "Guías",
+    "description": "Navbar item with label Guides"
+  },
+  "item.label.API reference": {
+    "message": "Referencia de la API",
+    "description": "Navbar item with label API reference"
+  },
+  "item.label.Errors": {
+    "message": "Errores",
+    "description": "Navbar item with label Errors"
+  },
+  "item.label.Changelog": {
+    "message": "Registro de cambios",
+    "description": "Navbar item with label Changelog"
+  },
+  "item.label.Dashboard": {
+    "message": "Panel",
+    "description": "Navbar item with label Dashboard"
+  },
+  "item.label.Try it": {
+    "message": "Pruébala",
+    "description": "Navbar item with label Try it"
+  }
+}

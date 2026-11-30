@@ -1,0 +1,98 @@
+/* Hometown Admin V2 design tokens, scoped to [data-admin-v2] and aligned with the portal's (app.css).
+   Light only: the logo's gold as fills with ink on them, and an ink sidebar. */
+
+[data-admin-v2] {
+    /* Surfaces, clean neutral scale (aligned with portal --background) */
+    --v2-surface-0: 240 5% 96%; /* #F4F4F5 */
+    --v2-surface-1: 0 0% 100%; /* #FFFFFF  card bg */
+    --v2-surface-2: 0 0% 96%; /* #F4F4F4 */
+    --v2-surface-3: 0 0% 90%; /* #E5E5E5 */
+    --v2-surface-raised: 0 0% 100%; /* a chosen tab or segment, above its track */
+    --v2-overlay: 0 0% 9%; /* #171717 */
+
+    /* Borders */
+    --v2-border: 0 0% 92%; /* #EBEBEB */
+    --v2-border-strong: 0 0% 83%; /* #D4D4D4 */
+
+    /* Foreground */
+    --v2-fg: 0 0% 9%; /* #171717 */
+    /* Both carry real text (placeholders, hints, 12px group headings), so both clear WCAG AA's 4.5:1 on white;
+       muted and subtle stay three visible steps apart. */
+    --v2-fg-muted: 0 0% 32%; /* #525252 */
+    --v2-fg-subtle: 0 0% 42%; /* #6B6B6B */
+    --v2-fg-on-primary: 0 0% 9%; /* ink on the gold, 10:1 */
+
+    /* Brand primary, the logo's gold, a fill only (same as the portal) */
+    --v2-primary: 45 74% 56%; /* #E2B93B */
+    --v2-primary-hover: 45 66% 49%; /* #CFA52B */
+    --v2-primary-soft: 0 0% 96%; /* #F4F4F4 */
+
+    /* Semantic */
+    --v2-success: 142 72% 29%; /* #15803D */
+    --v2-success-soft: 152 69% 95%;
+    --v2-warning: 32 95% 44%; /* #D97706 */
+    --v2-warning-soft: 0 0% 96%;
+    --v2-destructive: 0 74% 42%; /* #B91C1C */
+    --v2-destructive-soft: 0 84% 96%;
+    --v2-info: 193 82% 31%; /* #0E7490 */
+    --v2-info-soft: 192 91% 95%;
+    /* A seventh hue for series that need one of their own, like the pipeline's stages. */
+    --v2-violet: 241 27% 49%; /* #5B5A9E */
+    /* Text in a tone, on white or on its soft tint: every one clears 4.5:1. The tones above are for fills. */
+    --v2-success-fg: 152 76% 26%; /* 5.4:1 */
+    --v2-warning-fg: 17 88% 40%; /* #C2410C, 5.2:1 */
+    --v2-destructive-fg: 0 72% 42%; /* 5.7:1 */
+    --v2-info-fg: 192 90% 28%; /* 5.4:1 */
+
+    /* Sidebar (always dark, Freshsales style) */
+    --v2-sidebar-bg: 0 0% 9%; /* #171717 */
+    --v2-sidebar-fg: 0 0% 90%; /* #E5E5E5 */
+    --v2-sidebar-fg-muted: 0 0% 64%; /* #A3A3A3 */
+    --v2-sidebar-hover: 0 0% 15%; /* #262626 */
+    --v2-sidebar-active: 45 74% 56%; /* #E2B93B */
+    --v2-sidebar-active-bg: 0 0% 15%; /* #262626 */
+    --v2-sidebar-border: 0 0% 15%; /* #262626 */
+
+    /* Radii, 8px base (Linear/Vercel/shadcn standard) */
+    --v2-radius-xs: 4px;
+    --v2-radius-sm: 6px;
+    --v2-radius-md: 8px;
+    --v2-radius-lg: 12px;
+    --v2-radius-xl: 16px;
+
+    /* Shadows */
+    --v2-shadow-xs: 0 1px 2px rgba(16, 16, 20, 0.04), 0 2px 10px -3px rgba(16, 16, 20, 0.07);
+    --v2-shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.08), 0 1px 2px rgba(15, 23, 42, 0.04);
+    --v2-shadow-md: 0 4px 12px rgba(15, 23, 42, 0.1);
+    --v2-shadow-lg: 0 12px 32px rgba(15, 23, 42, 0.14);
+    --v2-shadow-focus: 0 0 0 3px rgb(23 23 23 / 0.25);
+
+    /* Motion */
+    --v2-ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+    --v2-ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+    --v2-dur-fast: 120ms;
+    --v2-dur-base: 200ms;
+    --v2-dur-slow: 320ms;
+
+    /* Typography */
+    --v2-font-sans: 'IBM Plex Sans', ui-sans-serif, system-ui, -apple-system, sans-serif;
+    --v2-font-mono: 'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, Monaco, monospace;
+
+    /* Z-index */
+    --v2-z-dropdown: 50;
+    --v2-z-sticky: 100;
+    --v2-z-sidebar: 200;
+    --v2-z-drawer: 300;
+    --v2-z-dialog: 400;
+    --v2-z-toast: 500;
+    --v2-z-command: 600;
+}
+
+/* A border with no color of its own takes the panel's, not the portal's. */
+@layer base {
+    [data-admin-v2] *,
+    [data-admin-v2] ::before,
+    [data-admin-v2] ::after {
+        border-color: hsl(var(--v2-border));
+    }
+}

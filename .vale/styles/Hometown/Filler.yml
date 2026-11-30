@@ -1,0 +1,5 @@
+extends: existence
+message: "Remove '%s'."
+level: error
+ignorecase: true
+tokens: ["simply", "just", "easily", "obviously", "clearly", "basically", "actually", "really", "very", "quite", "in order to", "it's worth noting", "it's important to note", "note that", "please note", "as you can see", "needless to say", "at the end of the day", "in today's", "here is the thing", "full stop"]

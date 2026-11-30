@@ -1,0 +1,39 @@
+<?xml version="1.0"?>
+<!-- Dead code, comments and size. Pint owns the formatting. -->
+<ruleset name="Hometown SDK">
+    <file>src</file>
+    <file>tests</file>
+    <arg name="extensions" value="php"/>
+    <rule ref="SlevomatCodingStandard.Variables.UnusedVariable"/>
+    <rule ref="SlevomatCodingStandard.Variables.UselessVariable"/>
+    <rule ref="SlevomatCodingStandard.Functions.UnusedParameter"/>
+    <rule ref="SlevomatCodingStandard.Functions.UnusedInheritedVariablePassedToClosure"/>
+    <rule ref="SlevomatCodingStandard.Exceptions.DeadCatch"/>
+    <rule ref="SlevomatCodingStandard.Commenting.EmptyComment"/>
+    <rule ref="SlevomatCodingStandard.Commenting.UselessFunctionDocComment"/>
+    <rule ref="SlevomatCodingStandard.Commenting.UselessInheritDocComment"/>
+    <rule ref="SlevomatCodingStandard.Commenting.DisallowCommentAfterCode"/>
+    <rule ref="SlevomatCodingStandard.Commenting.ForbiddenComments">
+        <properties>
+            <property name="forbiddenCommentPatterns" type="array">
+                <element value="~\b(TODO|FIXME|XXX|HACK)\b~i"/>
+            </property>
+        </properties>
+    </rule>
+    <rule ref="Squiz.PHP.CommentedOutCode"/>
+    <rule ref="SlevomatCodingStandard.Files.FileLength">
+        <properties><property name="maxLinesLength" value="400"/></properties>
+    </rule>
+    <rule ref="SlevomatCodingStandard.Classes.ClassLength">
+        <properties><property name="maxLinesLength" value="300"/></properties>
+    </rule>
+    <rule ref="SlevomatCodingStandard.Functions.FunctionLength">
+        <properties><property name="maxLinesLength" value="40"/></properties>
+    </rule>
+    <rule ref="SlevomatCodingStandard.Complexity.Cognitive">
+        <properties>
+            <property name="warningThreshold" value="10"/>
+            <property name="errorThreshold" value="10"/>
+        </properties>
+    </rule>
+</ruleset>

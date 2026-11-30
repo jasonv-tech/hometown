@@ -1,0 +1,99 @@
+/* The portal's indigo, so the docs and the dashboard read as one product. */
+:root {
+  --ifm-color-primary: #4f46e5;
+  --ifm-color-primary-dark: #4338ca;
+  --ifm-color-primary-darker: #3f35c0;
+  --ifm-color-primary-darkest: #3730a3;
+  --ifm-color-primary-light: #6366f1;
+  --ifm-color-primary-lighter: #737bf3;
+  --ifm-color-primary-lightest: #818cf8;
+  --ifm-code-font-size: 92%;
+  --ifm-font-family-base: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --docusaurus-highlighted-code-line-bg: rgb(79 70 229 / 10%);
+}
+
+[data-theme='dark'] {
+  --ifm-color-primary: #818cf8;
+  --ifm-color-primary-dark: #6d78f6;
+  --ifm-color-primary-darker: #636ff5;
+  --ifm-color-primary-darkest: #4552f2;
+  --ifm-color-primary-light: #959ffa;
+  --ifm-color-primary-lighter: #9fa8fb;
+  --ifm-color-primary-lightest: #bcc2fc;
+  --docusaurus-highlighted-code-line-bg: rgb(129 140 248 / 15%);
+}
+
+.navbar__logo img {
+  height: 2rem;
+}
+
+.home-hero {
+  padding: 4rem 0 2rem;
+}
+
+.home-cards {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  padding-bottom: 4rem;
+}
+
+.home-card {
+  border: 1px solid var(--ifm-color-emphasis-300);
+  border-radius: 0.75rem;
+  color: inherit;
+  display: block;
+  padding: 1.25rem;
+}
+
+.home-card:hover {
+  border-color: var(--ifm-color-primary);
+  text-decoration: none;
+}
+
+/* Links inside prose are underlined, so they read as links without relying on color. */
+.markdown a:not(.card) {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.markdown a code {
+  color: var(--ifm-color-primary-darkest);
+}
+
+[data-theme='dark'] .markdown a code {
+  color: var(--ifm-color-primary-lightest);
+}
+
+/* Status badges and response tabs: white text needs a darker green and red than the defaults. */
+:root {
+  --ifm-color-success: #15803d;
+  --ifm-color-success-dark: #166534;
+  --ifm-color-danger: #b91c1c;
+  --ifm-color-danger-dark: #991b1b;
+}
+
+.home-card__title {
+  font-size: 1.25rem;
+}
+
+/* The theme's "required" marker in red reaches 4.5:1 on both backgrounds. */
+html:root {
+  --openapi-required: #b91c1c;
+}
+
+html[data-theme='dark'] {
+  --openapi-required: #fca5a5;
+}
+
+/* Seven sample tabs in the narrow column: one line each, tighter padding, scrolling sideways. */
+.api-samples .tabs {
+  flex-wrap: nowrap;
+  overflow-x: auto;
+}
+
+.api-samples .tabs__item {
+  padding: 0.5rem 0.75rem;
+  white-space: nowrap;
+  font-size: 0.875rem;
+}

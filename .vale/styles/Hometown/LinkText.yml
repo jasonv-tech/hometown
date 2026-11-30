@@ -1,0 +1,6 @@
+extends: existence
+message: "Describe the link destination instead of '%s'."
+level: error
+ignorecase: true
+scope: link
+tokens: ["click here", "here", "this link", "read more"]

@@ -1,0 +1,64 @@
+# gitleaks configuration for wf-app-backend.
+#
+# The default rules stay on (OpenAI, Google, Stripe and the rest). The two rules
+# below cover the credentials the platform itself will issue from E2 and E3, so
+# a customer key pasted into a test or a doc is caught before it is committed.
+# Used by .githooks/pre-commit and by the gitleaks job in CI.
+
+title = "wf-app-backend"
+
+[extend]
+useDefault = true
+
+# gitleaks has no DeepSeek rule, and a DeepSeek key sat in .env.example and
+# .env.test until 22-sep-2026.
+[[rules]]
+id = "deepseek-api-key"
+description = "DeepSeek API key"
+regex = '''\bsk-[0-9a-f]{32}\b'''
+keywords = ["sk-"]
+
+[[rules]]
+id = "hometown-api-key"
+description = "Hometown platform API key (hw_live_ or hw_test_, 32 base62 plus a 6-character checksum)"
+regex = '''\bhw_(?:live|test)_[0-9A-Za-z]{38}\b'''
+keywords = ["hw_live_", "hw_test_"]
+
+[[rules]]
+id = "hometown-webhook-secret"
+description = "Hometown webhook signing secret"
+regex = '''\bhwsec_[0-9A-Za-z]{40,}\b'''
+keywords = ["hwsec_"]
+
+[[allowlists]]
+description = "Git internals and installed dependencies are not our source"
+paths = [
+  '''(^|/)\.git/''',
+  '''(^|/)vendor/''',
+  '''(^|/)node_modules/''',
+]
+
+# Narrow on purpose: documentation examples only, never a whole folder, so a real
+# key pasted into a rail or a runbook is still caught.
+[[allowlists]]
+description = "Elided platform keys and example idempotency keys in the docs"
+regexTarget = "line"
+regexes = [
+  '''hw_(?:live|test)_(?:\.\.\.|<[^>]+>)''',
+  '''Idempotency-Key: [0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}''',
+]
+
+[[allowlists]]
+description = "Made-up secrets the tests use as fixed vectors, and nothing else"
+regexes = [
+  '''^hwsec_000102030405060708090a0b0c0d0e0f1011121314151617$''',
+  '''^hwsec_9f2c0d1e2f3a4b5c6d7e8f90a1b2c3d4e5f6a7b8c9d0e1f2$''',
+  '''^hw_test_abcdefghijklmnopqrstuvwxyzABCDEFGHIJKL$''',
+  # sdks/fixtures/webhook-signature.json, the vector the three SDK test suites share.
+  '''^hwsec_(?:a1b2c3){8}$''',
+  '''^hwsec_(?:0f9e8d){8}$''',
+]
+
+[[allowlists]]
+description = "The anti-pattern example in the Laravel Boost skill docs"
+regexes = ['''^sk_live_abc123$''']

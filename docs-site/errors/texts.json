@@ -1,0 +1,542 @@
+{
+  "invalid_request": {
+    "en": {
+      "title": "Invalid request",
+      "meaning": "The request is malformed. The body is not valid JSON, or a parameter is unknown or malformed. A required Idempotency-Key header may be missing, or Hometown-Version names a version that does not exist. The param field names the parameter or header.",
+      "fix": "Correct the parameter or header that param names, then send the request again."
+    },
+    "es": {
+      "title": "Petición no válida",
+      "meaning": "La petición está mal formada. El cuerpo no es JSON válido, o un parámetro es desconocido o tiene mal formato. También puede faltar la cabecera Idempotency-Key, o Hometown-Version nombra una versión que no existe. El campo param nombra el parámetro o la cabecera.",
+      "fix": "Corrige el parámetro o la cabecera que nombra param y envía la petición de nuevo."
+    }
+  },
+  "api_key_missing": {
+    "en": {
+      "title": "API key missing",
+      "meaning": "The request has no API key.",
+      "fix": "Send the key in the Authorization header as Bearer hw_test_<your_key> or Bearer hw_live_<your_key>."
+    },
+    "es": {
+      "title": "Falta la llave de API",
+      "meaning": "La petición no trae llave de API.",
+      "fix": "Envía la llave en la cabecera Authorization como Bearer hw_test_<your_key> o Bearer hw_live_<your_key>."
+    }
+  },
+  "api_key_invalid": {
+    "en": {
+      "title": "API key invalid",
+      "meaning": "The key does not match any Hometown key.",
+      "fix": "Copy the key again from the dashboard. The dashboard shows a secret only once, so create a new key if the secret is lost."
+    },
+    "es": {
+      "title": "Llave de API no válida",
+      "meaning": "La llave no coincide con ninguna llave de Hometown.",
+      "fix": "Copia la llave de nuevo desde el panel. El panel muestra el secreto una sola vez, así que crea una llave nueva si lo perdiste."
+    }
+  },
+  "api_key_revoked": {
+    "en": {
+      "title": "API key revoked",
+      "meaning": "The key was revoked and no longer works.",
+      "fix": "Use another active key of the account, or create a new key in the dashboard."
+    },
+    "es": {
+      "title": "Llave de API revocada",
+      "meaning": "La llave fue revocada y ya no funciona.",
+      "fix": "Usa otra llave activa de la cuenta o crea una llave nueva en el panel."
+    }
+  },
+  "api_key_expired": {
+    "en": {
+      "title": "API key expired",
+      "meaning": "The key was rotated and its 7-day overlap period ended.",
+      "fix": "Use the key that replaced it. The dashboard lists it under the same name."
+    },
+    "es": {
+      "title": "Llave de API vencida",
+      "meaning": "La llave se rotó y terminaron sus 7 días de transición.",
+      "fix": "Usa la llave que la reemplazó. El panel la muestra con el mismo nombre."
+    }
+  },
+  "insufficient_credits": {
+    "en": {
+      "title": "Insufficient credits",
+      "meaning": "The balance does not cover the credits this request needs. The detail field states the credits required and the balance. Hometown charged nothing.",
+      "fix": "Add credits to the account, then send the request again with the same Idempotency-Key."
+    },
+    "es": {
+      "title": "Créditos insuficientes",
+      "meaning": "El saldo no cubre los créditos que necesita esta petición. El campo detail indica los créditos necesarios y el saldo. Hometown no cobró nada.",
+      "fix": "Agrega créditos a la cuenta y envía la petición de nuevo con el mismo Idempotency-Key."
+    }
+  },
+  "scope_missing": {
+    "en": {
+      "title": "Scope missing",
+      "meaning": "The key lacks the scope this operation requires, or the operation belongs to the Records add-on, which the account does not have. The detail field says which.",
+      "fix": "For a missing scope, create a new key in the dashboard; new keys carry every scope the account may use. For the Records add-on, turn it on first."
+    },
+    "es": {
+      "title": "Falta el permiso",
+      "meaning": "La llave no tiene el permiso que exige esta operación, o la operación es del complemento Registros y la cuenta no lo tiene. El campo detail dice cuál de los dos.",
+      "fix": "Si falta un permiso, crea una llave nueva en el panel; las llaves nuevas traen todos los permisos que la cuenta puede usar. Si es del complemento Registros, actívalo primero."
+    }
+  },
+  "tenant_suspended": {
+    "en": {
+      "title": "Account suspended",
+      "meaning": "The account is pending activation or suspended, and every key of the account is refused.",
+      "fix": "Check the account status in the dashboard, or contact Hometown support with the request_id."
+    },
+    "es": {
+      "title": "Cuenta suspendida",
+      "meaning": "La cuenta está pendiente de activación o suspendida, y se rechazan todas sus llaves.",
+      "fix": "Revisa el estado de la cuenta en el panel o escribe al soporte de Hometown con el request_id."
+    }
+  },
+  "ip_not_allowed": {
+    "en": {
+      "title": "IP address not allowed",
+      "meaning": "The request came from an IP address outside the allowlist of the key.",
+      "fix": "Call from a listed address, or create a new key that includes this address."
+    },
+    "es": {
+      "title": "Dirección IP no permitida",
+      "meaning": "La petición llegó desde una dirección IP fuera de la lista permitida de la llave.",
+      "fix": "Llama desde una dirección de la lista o crea una llave nueva que incluya esta dirección."
+    }
+  },
+  "api_key_paused": {
+    "en": {
+      "title": "API key paused",
+      "meaning": "The key is paused because its activity looked unlike its usual traffic. The account owner received an email with the reason.",
+      "fix": "If the activity was yours, resume the key in the dashboard; you confirm your password first. If it was not, revoke the key and create a new one."
+    },
+    "es": {
+      "title": "Llave de API en pausa",
+      "meaning": "La llave está en pausa porque su actividad no se parecía a su tráfico habitual. El dueño de la cuenta recibió un correo con el motivo.",
+      "fix": "Si la actividad fue tuya, reanuda la llave en el panel; primero confirmas tu contraseña. Si no fue tuya, revoca la llave y crea una nueva."
+    }
+  },
+  "not_found": {
+    "en": {
+      "title": "Not found",
+      "meaning": "No resource with this id exists in this account and environment, or the path is not part of the API. The API is served under /v1.",
+      "fix": "Check the id and the environment of the key. A test key reads test estimates and a live key reads live ones. A deleted estimate cannot be recovered."
+    },
+    "es": {
+      "title": "No encontrado",
+      "meaning": "No existe un recurso con este id en esta cuenta y entorno, o la ruta no es parte de la API. La API se sirve bajo /v1.",
+      "fix": "Revisa el id y el entorno de la llave. Una llave de prueba lee las estimaciones de prueba y una llave live lee las live. Una estimación borrada no se recupera."
+    }
+  },
+  "method_not_allowed": {
+    "en": {
+      "title": "Method not allowed",
+      "meaning": "The path exists but does not accept this HTTP method. The Allow header lists the methods it accepts.",
+      "fix": "Send the request with a method from the Allow header. The API reference lists the methods of each path."
+    },
+    "es": {
+      "title": "Método no permitido",
+      "meaning": "La ruta existe pero no acepta este método HTTP. La cabecera Allow indica los métodos que acepta.",
+      "fix": "Envía la petición con un método de la cabecera Allow. La referencia de la API muestra los métodos de cada ruta."
+    }
+  },
+  "idempotency_conflict": {
+    "en": {
+      "title": "Idempotency conflict",
+      "meaning": "A request with the same Idempotency-Key is still in progress.",
+      "fix": "Wait for it to finish, then send the request again with the same key to receive its result."
+    },
+    "es": {
+      "title": "Conflicto de idempotencia",
+      "meaning": "Una petición con el mismo Idempotency-Key sigue en curso.",
+      "fix": "Espera a que termine y envía la petición de nuevo con el mismo Idempotency-Key para recibir su resultado."
+    }
+  },
+  "payload_too_large": {
+    "en": {
+      "title": "Payload too large",
+      "meaning": "The request body exceeds 30 MB for POST /v1/estimates or 1 MB for any other operation, or one image exceeds 5 MB.",
+      "fix": "Send fewer or smaller images. Up to 4 images go in one estimate."
+    },
+    "es": {
+      "title": "Cuerpo demasiado grande",
+      "meaning": "El cuerpo de la petición pasa de 30 MB en POST /v1/estimates o de 1 MB en cualquier otra operación. También ocurre si una imagen pasa de 5 MB.",
+      "fix": "Envía menos imágenes o imágenes más ligeras. Una estimación admite hasta 4 imágenes."
+    }
+  },
+  "unsupported_media_type": {
+    "en": {
+      "title": "Unsupported media type",
+      "meaning": "An image is not JPEG, PNG or WebP. Hometown reads the type from the image itself.",
+      "fix": "Convert the image to JPEG, PNG or WebP and send the request again."
+    },
+    "es": {
+      "title": "Tipo de contenido no admitido",
+      "meaning": "Una imagen no es JPEG, PNG ni WebP. Hometown detecta el tipo a partir de la imagen.",
+      "fix": "Convierte la imagen a JPEG, PNG o WebP y envía la petición de nuevo."
+    }
+  },
+  "validation_failed": {
+    "en": {
+      "title": "Validation failed",
+      "meaning": "A parameter has a value outside its rules. The param field names the first parameter, detail states the rule, and errors lists every failing parameter.",
+      "fix": "Correct each parameter in errors, then send the request again."
+    },
+    "es": {
+      "title": "Validación fallida",
+      "meaning": "Un parámetro tiene un valor fuera de sus reglas. El campo param nombra el primero, detail explica la regla y errors enumera cada parámetro que falló.",
+      "fix": "Corrige cada parámetro de errors y envía la petición de nuevo."
+    }
+  },
+  "idempotency_key_reused": {
+    "en": {
+      "title": "Idempotency key reused",
+      "meaning": "The Idempotency-Key was already used with a different body within the last 24 hours.",
+      "fix": "Generate a new key for each new request. Reuse a key only to repeat the same request."
+    },
+    "es": {
+      "title": "Llave de idempotencia reutilizada",
+      "meaning": "El Idempotency-Key ya se usó con otro cuerpo en las últimas 24 horas.",
+      "fix": "Genera un Idempotency-Key nuevo para cada petición nueva. Reutiliza uno solo para repetir la misma petición."
+    }
+  },
+  "content_rejected": {
+    "en": {
+      "title": "Content rejected",
+      "meaning": "The text or an image did not pass content moderation. Hometown charged nothing.",
+      "fix": "Remove the content and send a new request."
+    },
+    "es": {
+      "title": "Contenido rechazado",
+      "meaning": "El texto o una imagen no pasó la moderación de contenido. Hometown no cobró nada.",
+      "fix": "Quita ese contenido y envía una petición nueva."
+    }
+  },
+  "sandbox_input_on_live": {
+    "en": {
+      "title": "Sandbox input on a live key",
+      "meaning": "Inputs that start with sandbox: work only with a test key.",
+      "fix": "Use a key that starts with hw_test_, or send a real description with the live key."
+    },
+    "es": {
+      "title": "Entrada de sandbox con llave live",
+      "meaning": "Las entradas que empiezan con sandbox: funcionan solo con una llave de prueba.",
+      "fix": "Usa una llave que empiece con hw_test_ o envía una descripción real con la llave live."
+    }
+  },
+  "unsupported_in_region": {
+    "en": {
+      "title": "Unsupported in region",
+      "meaning": "Hometown does not price this job in the requested region.",
+      "fix": "List the jobs a region prices with GET /v1/tasks and the region parameter, then send a job from that list or another region."
+    },
+    "es": {
+      "title": "No disponible en la región",
+      "meaning": "Hometown no cotiza este trabajo en la región pedida.",
+      "fix": "Consulta los trabajos que cotiza una región con GET /v1/tasks y el parámetro region. Después envía un trabajo de esa lista o usa otra región."
+    }
+  },
+  "rate_limited": {
+    "en": {
+      "title": "Rate limited",
+      "meaning": "The key exceeded the per-minute limit of the account. The RateLimit-Policy header states the limit.",
+      "fix": "Wait the seconds in Retry-After, then retry."
+    },
+    "es": {
+      "title": "Límite por minuto",
+      "meaning": "La llave pasó el límite por minuto de la cuenta. La cabecera RateLimit-Policy indica el límite.",
+      "fix": "Espera los segundos de Retry-After y vuelve a intentar."
+    }
+  },
+  "daily_quota_reached": {
+    "en": {
+      "title": "Daily quota reached",
+      "meaning": "The account reached its daily request limit. The count restarts at midnight.",
+      "fix": "Wait the seconds in Retry-After, which counts down to the restart."
+    },
+    "es": {
+      "title": "Límite diario alcanzado",
+      "meaning": "La cuenta llegó a su límite diario de peticiones. El conteo se reinicia a medianoche.",
+      "fix": "Espera los segundos de Retry-After, que marcan cuánto falta para el reinicio."
+    }
+  },
+  "sandbox_daily_cap_reached": {
+    "en": {
+      "title": "Sandbox daily cap reached",
+      "meaning": "The test keys of an account make up to 200 estimates a day together, sandbox inputs included.",
+      "fix": "Wait until midnight, when the count restarts, or use a live key for real estimates."
+    },
+    "es": {
+      "title": "Tope diario de pruebas",
+      "meaning": "Las llaves de prueba de una cuenta hacen hasta 200 estimaciones al día entre todas, incluidas las entradas del sandbox.",
+      "fix": "Espera a medianoche, cuando se reinicia el conteo, o usa una llave live para estimaciones reales."
+    }
+  },
+  "internal_error": {
+    "en": {
+      "title": "Internal error",
+      "meaning": "The request failed inside Hometown.",
+      "fix": "Retry with the same Idempotency-Key. If the error repeats, contact Hometown support with the request_id."
+    },
+    "es": {
+      "title": "Error interno",
+      "meaning": "La petición falló dentro de Hometown.",
+      "fix": "Vuelve a intentar con el mismo Idempotency-Key. Si el error se repite, escribe al soporte de Hometown con el request_id."
+    }
+  },
+  "model_unavailable": {
+    "en": {
+      "title": "Estimator unavailable",
+      "meaning": "The estimator did not answer in time. Hometown charged nothing.",
+      "fix": "Retry after the seconds in Retry-After with the same Idempotency-Key."
+    },
+    "es": {
+      "title": "Estimador no disponible",
+      "meaning": "El estimador no respondió a tiempo. Hometown no cobró nada.",
+      "fix": "Vuelve a intentar después de los segundos de Retry-After con el mismo Idempotency-Key."
+    }
+  },
+  "service_unavailable": {
+    "en": {
+      "title": "Service unavailable",
+      "meaning": "The API is in maintenance or cannot respond. Hometown charged nothing.",
+      "fix": "Retry after the seconds in Retry-After with the same Idempotency-Key."
+    },
+    "es": {
+      "title": "Servicio no disponible",
+      "meaning": "La API está en mantenimiento o no puede responder. Hometown no cobró nada.",
+      "fix": "Vuelve a intentar después de los segundos de Retry-After con el mismo Idempotency-Key."
+    }
+  },
+  "webhook_url_rejected": {
+    "en": {
+      "title": "Webhook URL rejected",
+      "meaning": "Hometown does not deliver to this URL. A webhook URL must use HTTPS on port 443 or a port from 1024 to 65535. It must resolve to public addresses only and answer without a redirect. The detail field says which rule the URL broke.",
+      "fix": "Correct the URL as detail says, or point it at a public HTTPS address of yours, then send the request again."
+    },
+    "es": {
+      "title": "URL de webhook rechazada",
+      "meaning": "Hometown no entrega a esta URL. Una URL de webhook debe usar HTTPS en el puerto 443 o en uno del 1024 al 65535. Debe resolver solo a direcciones públicas y responder sin redirección. El campo detail dice qué regla no cumple.",
+      "fix": "Corrige la URL como indica detail, o apúntala a una dirección HTTPS pública tuya, y envía la petición de nuevo."
+    }
+  },
+  "webhook_endpoint_limit": {
+    "en": {
+      "title": "Webhook endpoint limit reached",
+      "meaning": "The environment already has 16 active webhook endpoints, the most it can have. Disabled endpoints do not count.",
+      "fix": "Disable or delete an endpoint you no longer use, then create or enable this one."
+    },
+    "es": {
+      "title": "Límite de endpoints de webhook",
+      "meaning": "El entorno ya tiene 16 endpoints de webhook activos, el máximo que puede tener. Los endpoints deshabilitados no cuentan.",
+      "fix": "Deshabilita o borra un endpoint que ya no uses, y luego crea o habilita este."
+    }
+  },
+  "event_not_redeliverable": {
+    "en": {
+      "title": "Event not redeliverable",
+      "meaning": "The event is older than 30 days. Hometown keeps events for 30 days and does not send an older one again.",
+      "fix": "Read the resource the event was about with the API instead. Once an event is deleted, its id answers 404 not_found."
+    },
+    "es": {
+      "title": "Evento que no se puede reenviar",
+      "meaning": "El evento tiene más de 30 días. Hometown guarda los eventos 30 días y no reenvía uno más antiguo.",
+      "fix": "Lee con la API el recurso del que trataba el evento. Cuando un evento se borra, su id responde 404 not_found."
+    }
+  },
+  "records_cap_reached": {
+    "en": {
+      "title": "Records cap reached",
+      "meaning": "The environment already keeps 50,000 customers and records, counted together, the most it can keep. Changing a record you already have still works.",
+      "fix": "Delete the customers and records the account no longer needs, then send the request again."
+    },
+    "es": {
+      "title": "Tope de registros alcanzado",
+      "meaning": "El entorno ya guarda 50,000 clientes y registros, contados juntos, el máximo que puede guardar. Cambiar un registro que ya existe sigue funcionando.",
+      "fix": "Borra los clientes y registros que la cuenta ya no necesita y envía la petición de nuevo."
+    }
+  },
+  "monthly_cap_reached": {
+    "en": {
+      "title": "Monthly cap reached",
+      "meaning": "The account reached the monthly credit cap set in the dashboard. The cap resets on the first day of the month in the account time zone; resets_at says when. Hometown charged nothing for this request.",
+      "fix": "Raise or remove the cap in the dashboard under Billing to continue now, or wait for resets_at."
+    },
+    "es": {
+      "title": "Tope mensual alcanzado",
+      "meaning": "La cuenta llegó al tope mensual de créditos fijado en el panel. El tope se reinicia el primer día del mes en la zona horaria de la cuenta; resets_at dice cuándo. Hometown no cobró nada por esta petición.",
+      "fix": "Sube o quita el tope en el panel, en Facturación, para seguir ahora, o espera a resets_at."
+    }
+  },
+  "test_key_on_live_route": {
+    "en": {
+      "title": "Live key required",
+      "meaning": "This operation accepts only a live key. Buying credits charges real money, so a test key cannot start it.",
+      "fix": "Use a key that starts with hw_live_. Test keys work with every other operation."
+    },
+    "es": {
+      "title": "Hace falta una llave live",
+      "meaning": "Esta operación solo acepta una llave live. Comprar créditos cobra dinero real, así que una llave de prueba no puede iniciarla.",
+      "fix": "Usa una llave que empiece con hw_live_. Las llaves de prueba sirven para todas las demás operaciones."
+    }
+  },
+  "billing_profile_incomplete": {
+    "en": {
+      "title": "Billing profile incomplete",
+      "meaning": "The billing profile lacks the legal name, address or country that tax calculation requires. The detail field names what is missing.",
+      "fix": "Complete the profile in the dashboard under Billing, then start the checkout again."
+    },
+    "es": {
+      "title": "Perfil de facturación incompleto",
+      "meaning": "Al perfil de facturación le falta la razón social, la dirección o el país que el cálculo del impuesto necesita. El campo detail nombra lo que falta.",
+      "fix": "Completa el perfil en el panel, en Facturación, y vuelve a iniciar la compra."
+    }
+  },
+  "pack_unknown": {
+    "en": {
+      "title": "Unknown pack",
+      "meaning": "The pack value is not in the catalog. The valid values are credits_2500, credits_10000, credits_50000, plan_api_business and addon_records.",
+      "fix": "Send one of the five values above."
+    },
+    "es": {
+      "title": "Paquete desconocido",
+      "meaning": "El valor de pack no está en el catálogo. Los valores válidos son credits_2500, credits_10000, credits_50000, plan_api_business y addon_records.",
+      "fix": "Envía uno de los cinco valores de arriba."
+    }
+  },
+  "plan_active": {
+    "en": {
+      "title": "Plan already active",
+      "meaning": "The account already has the plan or add-on this request asks for.",
+      "fix": "Change or cancel it from the billing portal in the dashboard instead of buying it again."
+    },
+    "es": {
+      "title": "Plan ya activo",
+      "meaning": "La cuenta ya tiene el plan o complemento que pide la petición.",
+      "fix": "Cámbialo o cancélalo desde el portal de facturación del panel en lugar de comprarlo otra vez."
+    }
+  },
+  "terms_not_accepted": {
+    "en": {
+      "title": "Terms not accepted",
+      "meaning": "The account has not accepted the current API Terms and Data Processing Agreement, and the 30 days after they took effect are over. Live keys stop working until the owner accepts them. Test keys keep working.",
+      "fix": "Sign in to the dashboard as the account owner and accept the current terms. Live keys work again at once."
+    },
+    "es": {
+      "title": "Términos no aceptados",
+      "meaning": "La cuenta no aceptó los Términos de la API y el Acuerdo de Tratamiento de Datos vigentes, y ya pasaron los 30 días desde que entraron en vigor. Las llaves live dejan de funcionar hasta que el dueño los acepte. Las llaves de prueba siguen funcionando.",
+      "fix": "Entra al panel como dueño de la cuenta y acepta los términos vigentes. Las llaves live vuelven a funcionar en ese momento."
+    }
+  },
+  "business_key_not_allowed": {
+    "en": {
+      "title": "Business key not allowed",
+      "meaning": "The request used a Business API key on an Estimate API route. A business key reaches a pro's own business and /v1/customers only.",
+      "fix": "Use a key of your Estimate API account for this route, or call a Business API route with this key."
+    },
+    "es": {
+      "title": "Llave de negocio no permitida",
+      "meaning": "La petición usó una llave de la Business API en una ruta de la Estimate API. Una llave de negocio solo llega al negocio del profesional y a /v1/customers.",
+      "fix": "Usa una llave de tu cuenta de la Estimate API en esta ruta, o llama a una ruta de la Business API con esta llave."
+    }
+  },
+  "business_key_required": {
+    "en": {
+      "title": "Business key required",
+      "meaning": "The Business API takes a key made in the contractor portal, under Developer. This key belongs to an Estimate API account.",
+      "fix": "Make a key in the contractor portal under Developer and send it in the Authorization header."
+    },
+    "es": {
+      "title": "Se necesita una llave de negocio",
+      "meaning": "La Business API acepta la llave que se crea en el portal del contratista, en Desarrollador. Esta llave es de una cuenta de la Estimate API.",
+      "fix": "Crea una llave en el portal del contratista, en Desarrollador, y mándala en la cabecera Authorization."
+    }
+  },
+  "sandbox_only": {
+    "en": {
+      "title": "Sandbox only",
+      "meaning": "The operation runs only against a sandbox company, and this credential acts for a real one.",
+      "fix": "Use the credential of your sandbox company for this operation."
+    },
+    "es": {
+      "title": "Solo en la empresa de prueba",
+      "meaning": "La operación solo corre sobre una empresa de prueba, y esta credencial actúa por una real.",
+      "fix": "Usa la credencial de tu empresa de prueba para esta operación."
+    }
+  },
+  "slot_unavailable": {
+    "en": {
+      "title": "Slot unavailable",
+      "meaning": "The appointment falls outside the company's working hours or overlaps another booking or block.",
+      "fix": "Read GET /v1/availability for the free windows and book one of them."
+    },
+    "es": {
+      "title": "Horario no disponible",
+      "meaning": "La cita cae fuera del horario de la empresa o se cruza con otra reserva o bloqueo.",
+      "fix": "Consulta GET /v1/availability para ver los huecos libres y reserva uno."
+    }
+  },
+  "customer_has_jobs": {
+    "en": {
+      "title": "Customer has jobs",
+      "meaning": "The customer has jobs, so deleting it would leave them without a customer.",
+      "fix": "Delete or move the customer's jobs first, then delete the customer."
+    },
+    "es": {
+      "title": "El cliente tiene trabajos",
+      "meaning": "El cliente tiene trabajos, y borrarlo los dejaría sin cliente.",
+      "fix": "Borra o mueve primero los trabajos del cliente y después borra al cliente."
+    }
+  },
+  "referral_not_open": {
+    "en": {
+      "title": "Referral not open",
+      "meaning": "The referral was already accepted, declined or expired.",
+      "fix": "Read GET /v1/referrals for the referrals still open."
+    },
+    "es": {
+      "title": "Referido cerrado",
+      "meaning": "El referido ya fue aceptado, rechazado o venció.",
+      "fix": "Consulta GET /v1/referrals para ver los referidos abiertos."
+    }
+  },
+  "oauth_token_invalid": {
+    "en": {
+      "title": "Access token invalid",
+      "meaning": "The access token is not one Hometown issued, or it was changed.",
+      "fix": "Get a new token with the authorization code flow or your refresh token."
+    },
+    "es": {
+      "title": "Token de acceso no válido",
+      "meaning": "El token de acceso no lo emitió Hometown, o fue alterado.",
+      "fix": "Obtén un token nuevo con el flujo de código de autorización o con tu token de actualización."
+    }
+  },
+  "oauth_token_expired": {
+    "en": {
+      "title": "Access token expired",
+      "meaning": "The access token lasted its 60 minutes.",
+      "fix": "Get a new one with your refresh token."
+    },
+    "es": {
+      "title": "Token de acceso vencido",
+      "meaning": "El token de acceso ya cumplió sus 60 minutos.",
+      "fix": "Obtén uno nuevo con tu token de actualización."
+    }
+  },
+  "oauth_token_revoked": {
+    "en": {
+      "title": "Access token revoked",
+      "meaning": "The pro disconnected the app, or the app disconnected itself.",
+      "fix": "Ask the pro to connect the app again."
+    },
+    "es": {
+      "title": "Token de acceso revocado",
+      "meaning": "El profesional desconectó la app, o la app se desconectó sola.",
+      "fix": "Pide al profesional que vuelva a conectar la app."
+    }
+  }
+}

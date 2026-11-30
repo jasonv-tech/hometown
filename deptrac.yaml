@@ -1,0 +1,39 @@
+deptrac:
+  paths: [./app, ./packages/hometown/intelligence/src, ./packages/hometown/intelligence/database, ./packages/hometown/intelligence-stub/src]
+  exclude_files: ['#.*\.blade\.php$#']
+  layers:
+    - {name: Http, collectors: [{type: directory, value: 'app/Http/(?!Resources/PublicApi/).*'}]}
+    # What the Estimate API returns. Jobs and actions that emit webhook events send the same bodies.
+    - {name: Resources, collectors: [{type: directory, value: app/Http/Resources/PublicApi/.*}]}
+    - {name: Framework, collectors: [{type: directory, value: app/(Console|Jobs|Listeners|Observers|Events|Mail|Notifications|Policies|Providers)/.*}]}
+    - {name: Casts, collectors: [{type: directory, value: app/Casts/.*}]}
+    - {name: Exceptions, collectors: [{type: directory, value: app/Exceptions/.*}]}
+    - {name: Actions, collectors: [{type: directory, value: app/Actions/.*}]}
+    - {name: Services, collectors: [{type: directory, value: app/Services/.*}]}
+    - {name: Domain, collectors: [{type: directory, value: app/Domain/.*}]}
+    - {name: Models, collectors: [{type: directory, value: app/Models/.*}]}
+    - {name: Data, collectors: [{type: directory, value: app/Data/.*}]}
+    # Top-level app/Concerns only: directory matching ignores case, and app/Services/App/Concerns is a service's own trait.
+    - {name: Support, collectors: [{type: directory, value: '(?<![A-Za-z]/)app/(Support|Enums|Concerns)/.*'}]}
+    - {name: Contracts, collectors: [{type: directory, value: app/Contracts/.*}]}
+    - {name: Intelligence, collectors: [{type: directory, value: packages/hometown/intelligence/(src|database)/.*}]}
+    - {name: Stub, collectors: [{type: directory, value: packages/hometown/intelligence-stub/src/.*}]}
+    # PHPStan type aliases (@phpstan-type Reading, Scope...) that docblocks name like classes; nothing to depend on.
+    - {name: TypeAliases, collectors: [{type: classLike, value: '^(App|Hometown)\\.*\\(Reading|Scope|Projection|Suggestion|Research|Guide|Metrics|AppointmentRow|Candidate|Next)$'}]}
+    - {name: Vendor, collectors: [{type: classLike, value: '^(?!App\\|Hometown\\).+'}, {type: functionName, value: '.+'}]}
+  ruleset:
+    Casts: [Data, Support, Vendor, TypeAliases]
+    Exceptions: [Models, Data, Support, Vendor, TypeAliases]
+    Http: [Exceptions, Casts, Framework, Actions, Resources, Services, Domain, Models, Data, Support, Contracts, Vendor, TypeAliases]
+    Resources: [Exceptions, Resources, Services, Domain, Models, Data, Support, Contracts, Vendor, TypeAliases]
+    Framework: [Exceptions, Casts, Framework, Actions, Resources, Services, Domain, Models, Data, Support, Contracts, Vendor, TypeAliases]
+    Actions: [Exceptions, Casts, Framework, Resources, Services, Domain, Models, Data, Support, Contracts, Vendor, TypeAliases]
+    Services: [Exceptions, Domain, Models, Data, Support, Contracts, Vendor, TypeAliases]
+    Domain: [Exceptions, Data, Support, Contracts, Vendor, TypeAliases]
+    Models: [Casts, Contracts, Exceptions, Data, Support, Vendor, TypeAliases]
+    Data: [Support, Vendor, TypeAliases]
+    Support: [Vendor, TypeAliases]
+    Contracts: [Models, Exceptions, Domain, Data, Support, Vendor, TypeAliases]
+    # The engine reaches into the app; nothing in the app reaches back except through Contracts.
+    Intelligence: [Exceptions, Casts, Intelligence, Framework, Resources, Actions, Services, Domain, Models, Data, Support, Contracts, Vendor, TypeAliases]
+    Stub: [Exceptions, Domain, Models, Data, Support, Contracts, Vendor, TypeAliases]

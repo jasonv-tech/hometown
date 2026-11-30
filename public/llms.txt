@@ -1,0 +1,35 @@
+# Hometown Workforce
+
+## About
+Hometown Workforce is a home services marketplace that connects homeowners with trusted local contractors and service professionals. Users can chat with an AI assistant to describe their needs, get matched with providers, receive quotes, and schedule services — all without requiring an account to start.
+
+## Services
+We cover 38 home service categories including plumbing, electrical, HVAC, house cleaning, landscaping, roofing, painting, appliance repair, and more. Services are available nationwide across the United States.
+
+## How It Works
+1. Visit the website and start a conversation with our AI assistant
+2. Describe what you need — or upload a photo of the issue
+3. Get matched with available contractors in your area
+4. Compare quotes, availability, and ratings
+5. Schedule your service
+
+## Key URLs
+- Homepage: https://hometownworkforce.com
+- All Services: https://hometownworkforce.com/services
+- About: https://hometownworkforce.com/about
+- How It Works: https://hometownworkforce.com/how-it-works
+- Contact: https://hometownworkforce.com/contact
+
+## Service Categories
+- Cleaning Services: House Cleaning, Carpet Cleaning, Window Cleaning, Pressure Washing, Gutter Cleaning
+- Lawn & Outdoor: Lawn Mowing, Landscaping, Tree Services, Snow Removal, Irrigation, Pest Control
+- Essential Trades: Plumbing, Electrical, HVAC, Handyman Services
+- Appliance & Equipment: Appliance Repair, Garage Door Repair, Locksmith, Generator Service
+- Home Improvement: Painting, Drywall, Flooring, Tile, Roofing, Deck Building, Fence Installation
+- Specialty Services: Pool Service, Hot Tub, Chimney Sweep, Septic Tank, Junk Removal, Moving
+- Assembly & Installation: Furniture Assembly, TV Mounting, Smart Home Installation
+- Pet & Auto: Pet Grooming, Dog Walking, Auto Detailing
+
+## Coverage
+All 50 US states. Service pages are available at:
+https://hometownworkforce.com/services/{category}/{service}/{city}-{state}

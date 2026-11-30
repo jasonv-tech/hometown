@@ -1,0 +1,6 @@
+extends: existence
+message: "Quita la palabra de estado o promesa '%s'."
+level: error
+ignorecase: true
+tokens: ["próximamente", "por ahora", "por el momento", "eventualmente", "con suerte", "en construcción", "por definir", "pendiente de definir", "ilimitado", "ilimitada"]
+raw: ["\\b\\d{2}(\\.\\d+)?\\s?%\\s+(de )?(disponibilidad|uptime)"]

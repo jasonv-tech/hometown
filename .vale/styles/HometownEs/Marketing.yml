@@ -1,0 +1,5 @@
+extends: existence
+message: "Escribe el hecho o la cifra en lugar de '%s'."
+level: error
+ignorecase: true
+tokens: ["potente", "robusto", "revolucionario", "innovador", "disruptivo", "transformador", "de vanguardia", "de última generación", "de clase mundial", "líder de la industria", "sin fisuras", "sin fricciones", "sin esfuerzo", "fácil", "fácilmente", "sencillamente", "mágico", "increíble", "inigualable", "sin igual", "potenciar", "impulsar", "empoderar", "desbloquear", "elevar", "sinergia", "holístico", "ecosistema", "viaje", "panorama", "adentrarse", "sumergirse", "reimaginar", "llevar al siguiente nivel"]

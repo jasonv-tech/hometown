@@ -1,0 +1,5 @@
+extends: existence
+message: "Quita '%s'."
+level: error
+ignorecase: true
+tokens: ["simplemente", "obviamente", "claramente", "básicamente", "realmente", "en realidad", "muy", "bastante", "cabe destacar", "cabe señalar", "vale la pena", "es importante señalar", "es importante destacar", "ten en cuenta que", "como puedes ver", "no hace falta decir", "al fin y al cabo", "a fin de", "con el fin de"]

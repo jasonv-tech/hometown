@@ -1,0 +1,17 @@
+# Routes with no caller when the rule was written; each is removed or given its caller, and leaves this list.
+GET api/chat/attachment/{id}/refresh-token
+GET api/chat/attachment/{token}/download
+GET api/chat/attachment/{token}/{file}
+GET api/health
+GET api/public/google-reviews
+GET api/public/hometown-profile
+GET dashboard/v2/crm/pipeline
+GET portal/client/messages/{chatId?}
+GET portal/guide
+GET|POST|PUT|PATCH|DELETE|OPTIONS api/email/verify/{token}
+GET|POST|PUT|PATCH|DELETE|OPTIONS hub/quote/{token}
+GET|POST|PUT|PATCH|DELETE|OPTIONS portal/contractor/projects/new
+GET|POST|PUT|PATCH|DELETE|OPTIONS portal/contractor/reports
+POST api/email/send-verification
+POST api/email/verify
+POST api/magic-links/{token}/upload

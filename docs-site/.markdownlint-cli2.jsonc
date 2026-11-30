@@ -1,0 +1,41 @@
+{
+    "config": {
+        "default": true,
+        "MD003": {
+            "style": "atx"
+        },
+        "MD004": {
+            "style": "dash"
+        },
+        "MD013": false,
+        "MD024": {
+            "siblings_only": true
+        },
+        "MD025": true,
+        "MD029": {
+            "style": "ordered"
+        },
+        "MD036": true,
+        "MD040": true,
+        "MD041": true,
+        "MD046": {
+            "style": "fenced"
+        },
+        "MD049": {
+            "style": "underscore"
+        },
+        "MD050": {
+            "style": "asterisk"
+        }
+    },
+    "globs": [
+        "docs/**/*.md",
+        "blog/*.md",
+        "i18n/**/*.md"
+    ],
+    "ignores": [
+        "reference/**",
+        "node_modules/**",
+        "build/**"
+    ]
+}

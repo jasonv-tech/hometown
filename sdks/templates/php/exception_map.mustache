@@ -1,0 +1,18 @@
+{{>header}}
+
+namespace Hometown\Estimator\Exception;
+
+/** The exception for each code of the catalog. A code missing here arrives as a plain HometownException. */
+final class ExceptionMap
+{
+    /** @var array<string, class-string<HometownException>> */
+    public const CLASSES = [
+{{#models}}
+{{#model}}
+{{#vendorExtensions.x-sdk-exception}}
+        '{{code}}' => {{classname}}::class,
+{{/vendorExtensions.x-sdk-exception}}
+{{/model}}
+{{/models}}
+    ];
+}

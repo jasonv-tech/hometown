@@ -1,0 +1,102 @@
+{{>header}}
+"""One class per resource of the API. The client extends Resources."""
+
+from __future__ import annotations
+
+from typing import TYPE_CHECKING, Literal, cast
+
+from hometown_estimator._transport import Operation
+
+if TYPE_CHECKING:
+    from hometown_estimator._generated import models
+    from hometown_estimator._transport import Transport
+
+__all__ = [
+{{#apiInfo}}
+{{#apis}}
+{{#operations}}
+    "{{#operation}}{{#-first}}{{vendorExtensions.x-sdk-class}}{{/-first}}{{/operation}}",
+{{/operations}}
+{{/apis}}
+{{/apiInfo}}
+    "Resources",
+]
+{{#apiInfo}}
+{{#apis}}
+{{#operations}}
+
+
+class {{#operation}}{{#-first}}{{vendorExtensions.x-sdk-class}}{{/-first}}{{/operation}}:
+    """Calls on {{#operation}}{{#-first}}{{vendorExtensions.x-sdk-label}}{{/-first}}{{/operation}}."""
+
+    def __init__(self, transport: Transport) -> None:
+        """Bind the resource to the client's transport."""
+        self._transport = transport
+{{#operation}}
+
+    def {{vendorExtensions.x-sdk-method-snake}}(
+        self,
+{{#pathParams}}
+        {{vendorExtensions.x-sdk-python-name}}: str,
+{{/pathParams}}
+{{#bodyParam}}
+        body: models.{{{dataType}}}{{^required}} | None = None{{/required}},
+{{/bodyParam}}
+        *,
+{{#queryParams}}
+        {{vendorExtensions.x-sdk-python-name}}: {{>type}} | None = None,
+{{/queryParams}}
+{{#vendorExtensions.x-sdk-idempotent}}
+        idempotency_key: str | None = None,
+{{/vendorExtensions.x-sdk-idempotent}}
+        timeout: float | None = None,
+    ) -> {{#returnType}}models.{{{.}}}{{/returnType}}{{^returnType}}None{{/returnType}}:
+        """{{{vendorExtensions.x-sdk-summary}}}.
+{{#vendorExtensions.x-sdk-notes}}
+{{#-first}}
+
+{{/-first}}
+        {{{.}}}
+{{/vendorExtensions.x-sdk-notes}}
+        """
+        {{#returnType}}answer = {{/returnType}}self._transport.request(
+            Operation(
+                "{{httpMethod}}",
+                "{{{path}}}",
+{{#hasPathParams}}
+                path_params={ {{#pathParams}}"{{baseName}}": {{vendorExtensions.x-sdk-python-name}}{{^-last}}, {{/-last}}{{/pathParams}} },
+{{/hasPathParams}}
+{{#hasQueryParams}}
+                query={ {{#queryParams}}"{{baseName}}": {{vendorExtensions.x-sdk-python-name}}{{^-last}}, {{/-last}}{{/queryParams}} },
+{{/hasQueryParams}}
+{{#bodyParam}}
+                body=body,
+{{/bodyParam}}
+{{#vendorExtensions.x-sdk-idempotent}}
+                idempotent=True,
+{{/vendorExtensions.x-sdk-idempotent}}
+            ),
+{{#vendorExtensions.x-sdk-idempotent}}
+            idempotency_key=idempotency_key,
+{{/vendorExtensions.x-sdk-idempotent}}
+            timeout=timeout,
+        )
+{{#returnType}}
+        return cast("models.{{{.}}}", answer)
+{{/returnType}}
+{{/operation}}
+{{/operations}}
+{{/apis}}
+
+
+class Resources:
+    """One attribute per resource. The client extends it."""
+
+    def __init__(self, transport: Transport) -> None:
+        """Create every resource on the same transport."""
+{{#apis}}
+{{#operations}}
+        {{#operation}}{{#-first}}self.{{vendorExtensions.x-sdk-resource-snake}} = {{vendorExtensions.x-sdk-class}}(transport){{/-first}}{{/operation}}
+{{/operations}}
+{{/apis}}
+{{/apiInfo}}

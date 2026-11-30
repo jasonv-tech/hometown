@@ -1,0 +1,5 @@
+extends: existence
+message: "Keep headings at 60 characters or fewer."
+level: error
+scope: heading
+raw: ["^.{61,}$"]

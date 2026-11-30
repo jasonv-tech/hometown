@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    The suites that run against a real database: concurrency, every page opened
+    once, the migrations that rewrite rows, and the queries written by hand, all
+    on the production engine.
+
+    tests/Concurrency exists because the ordinary suite cannot see the bugs it
+    covers. phpunit.xml pins DB_CONNECTION=sqlite on :memory:, where
+    lockForUpdate() compiles to nothing, every test is the only connection, and
+    two transactions cannot exist at once, so a reschedule path with no
+    mutual exclusion at all passes every test in the repository.
+
+    MariaDB rather than the MySQL on :8889, because production is MariaDB and
+    lock behaviour is the whole point of this file.
+
+    Run it with:
+        php -d memory_limit=2G vendor/bin/phpunit -c phpunit.mariadb.xml
+
+    (-d memory_limit because the suite peaks around 140MB and the Homebrew
+    php.ini default is 128M, which fails as an out-of-memory inside a worker
+    rather than as a test failure.)
+-->
+<phpunit xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:noNamespaceSchemaLocation="vendor/phpunit/phpunit/phpunit.xsd"
+         bootstrap="vendor/autoload.php"
+         colors="true"
+         failOnWarning="true"
+         failOnNotice="true"
+         failOnDeprecation="true"
+         failOnRisky="true"
+         failOnEmptyTestSuite="true"
+         failOnPhpunitDeprecation="true"
+         failOnPhpunitWarning="true"
+>
+    <testsuites>
+        <testsuite name="Concurrency">
+            <directory>tests/Concurrency</directory>
+            <directory>packages/hometown/intelligence/tests/Concurrency</directory>
+        </testsuite>
+        <!-- Every page opened on the production engine: MariaDB refuses SQL
+             that sqlite runs happily (a GROUP BY on an expression took the
+             panel's home down this way), and only a real page load runs it. -->
+        <testsuite name="Pages">
+            <file>tests/Feature/Admin/EveryPanelPageOpensTest.php</file>
+            <file>tests/Feature/Web/EveryPortalPageOpensTest.php</file>
+        </testsuite>
+        <!-- The migrations that rewrite rows run here too: MariaDB refuses comparisons SQLite lets through. -->
+        <testsuite name="Migrations">
+            <file>tests/Feature/Web/AStopIsKeptAsItsOwnFactTest.php</file>
+            <file>tests/Feature/Web/AnAppointmentStatusIsAWordTest.php</file>
+            <file>tests/Feature/Web/MoneyIsCountedOnceTest.php</file>
+            <file>tests/Feature/Web/AnEstimateIsNotWhatWasChargedTest.php</file>
+            <file>tests/Feature/Web/AnAppointmentConversationHasBothPeopleTest.php</file>
+            <file>tests/Feature/Appointments/AServiceTitleStartsWithACapitalTest.php</file>
+            <file>tests/Feature/Seo/ServicePagesSpeakOfProsACustomerCanBookTest.php</file>
+            <file>tests/Feature/Web/TheContractorsCustomerPageTest.php</file>
+        </testsuite>
+        <!-- Aggregates written by hand (CASE inside SUM, a subquery, ordering by an alias), as production runs them. -->
+        <testsuite name="Queries">
+            <file>tests/Feature/Admin/TheDashboardCountsWhereTheBusinessIsTest.php</file>
+            <file>tests/Feature/Portal/TheProsReportsSayWhereTheJobsStandTest.php</file>
+            <file>tests/Feature/Portal/EveryoneWhoBookedTheProIsACustomerTest.php</file>
+        </testsuite>
+    </testsuites>
+    <source>
+        <include>
+            <directory>app</directory>
+        </include>
+    </source>
+    <php>
+        <env name="APP_ENV" value="testing"/>
+        <env name="TWO_FACTOR_ENFORCE" value="false"/>
+        <env name="APP_MAINTENANCE_DRIVER" value="file"/>
+        <env name="BCRYPT_ROUNDS" value="4"/>
+        <env name="CACHE_STORE" value="array"/>
+        <env name="PRICING_ENGINE" value="off"/>
+        <env name="PRICING_RESEARCH" value="false"/>
+
+        <!-- A dedicated user scoped to this one database. The developer's own
+             MariaDB account authenticates via unix_socket only, which cannot be
+             used over TCP, and TCP is what the app actually does. Created with:
+
+             CREATE USER 'wftest'@'127.0.0.1' IDENTIFIED BY 'wftest';
+             GRANT ALL PRIVILEGES ON wfskills_locktest.* TO 'wftest'@'127.0.0.1';
+        -->
+        <env name="DB_CONNECTION" value="mariadb"/>
+        <env name="DB_HOST" value="127.0.0.1"/>
+        <env name="DB_PORT" value="3306"/>
+        <env name="DB_DATABASE" value="wfskills_locktest"/>
+        <env name="DB_USERNAME" value="wftest"/>
+        <env name="DB_PASSWORD" value="wftest"/>
+
+        <env name="MAIL_MAILER" value="array"/>
+        <env name="PULSE_ENABLED" value="false"/>
+        <env name="QUEUE_CONNECTION" value="sync"/>
+        <env name="SESSION_DRIVER" value="array"/>
+        <env name="TELESCOPE_ENABLED" value="false"/>
+        <!-- Never a real text or push from a test, as in phpunit.xml. -->
+        <env name="TELNYX_API_KEY" value="" force="true"/>
+        <env name="FIREBASE_CREDENTIALS" value="" force="true"/>
+        <!-- Nor a real charge, model call, email or map lookup. A test that needs a key sets a made-up one. -->
+        <env name="STRIPE_SECRET" value="" force="true"/>
+        <env name="OPENAI_API_KEY" value="" force="true"/>
+        <env name="OPENAI_ADMIN_KEY" value="" force="true"/>
+        <env name="DEEPSEEK_API_KEY" value="" force="true"/>
+        <env name="RESEND_KEY" value="" force="true"/>
+        <env name="GOOGLE_MAPS_API_KEY" value="" force="true"/>
+        <!-- Production's clock, stale-job window and estimator, whatever a local .env says. -->
+        <env name="APP_TIMEZONE" value="UTC" force="true"/>
+        <env name="OFFER_STALE_JOB_HOURS" value="336" force="true"/>
+        <env name="PLATFORM_STUB_MODEL" value="false" force="true"/>
+    </php>
+</phpunit>

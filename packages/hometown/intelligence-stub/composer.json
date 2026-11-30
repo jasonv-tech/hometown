@@ -1,0 +1,21 @@
+{
+    "name": "hometown/intelligence-stub",
+    "description": "Null implementations of the intelligence contracts for the open edition of Hometown Workforce.",
+    "license": "FSL-1.1-MIT",
+    "type": "library",
+    "require": {
+        "php": "^8.4"
+    },
+    "autoload": {
+        "psr-4": {
+            "Hometown\\IntelligenceStub\\": "src/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Hometown\\IntelligenceStub\\StubServiceProvider"
+            ]
+        }
+    }
+}

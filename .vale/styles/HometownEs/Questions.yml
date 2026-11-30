@@ -1,0 +1,5 @@
+extends: existence
+message: "Escribe el hecho en lugar de una pregunta."
+level: error
+nonword: true
+raw: ["[?\\x{00BF}]"]

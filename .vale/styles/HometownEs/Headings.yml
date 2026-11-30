@@ -1,0 +1,6 @@
+extends: existence
+message: "Usa un encabezado de negocio en lugar de '%s'."
+level: error
+ignorecase: true
+scope: heading
+tokens: ["lo que queda", "lo que sigue", "para cerrar", "reflexiones finales", "en pocas palabras", "por qué importa", "vamos a", "a fondo", "bajo el capó", "conclusiones clave", "la buena noticia", "lo esencial"]

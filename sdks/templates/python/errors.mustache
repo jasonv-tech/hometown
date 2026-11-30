@@ -1,0 +1,45 @@
+{{>header}}
+"""One exception per code of the error catalog."""
+
+from __future__ import annotations
+
+from types import MappingProxyType
+from typing import TYPE_CHECKING, Final
+
+from hometown_estimator.errors import HometownError
+
+if TYPE_CHECKING:
+    from collections.abc import Mapping
+
+__all__ = [
+    "ERRORS_BY_CODE",
+{{#models}}
+{{#model}}
+{{#vendorExtensions.x-sdk-errors}}
+    "{{class}}",
+{{/vendorExtensions.x-sdk-errors}}
+{{/model}}
+{{/models}}
+]
+{{#models}}
+{{#model}}
+{{#vendorExtensions.x-sdk-errors}}
+
+
+class {{class}}(HometownError):
+    """{{{title}}} (HTTP {{status}})."""
+{{/vendorExtensions.x-sdk-errors}}
+{{/model}}
+{{/models}}
+
+
+ERRORS_BY_CODE: Final[Mapping[str, type[HometownError]]] = MappingProxyType({
+{{#models}}
+{{#model}}
+{{#vendorExtensions.x-sdk-errors}}
+    "{{code}}": {{class}},
+{{/vendorExtensions.x-sdk-errors}}
+{{/model}}
+{{/models}}
+})
+"""The exception for each code. A code missing here arrives as a plain HometownError."""

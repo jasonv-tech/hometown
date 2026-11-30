@@ -1,0 +1,6 @@
+extends: existence
+message: "Rewrite '%s' as a plain declarative sentence."
+level: error
+ignorecase: true
+tokens: ["not just", "isn't just", "is not just", "more than just", "whether you are", "whether you're", "imagine", "picture this", "the result:", "the best part", "here is why", "here's why", "say goodbye", "no more"]
+scope: paragraph

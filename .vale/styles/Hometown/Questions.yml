@@ -1,0 +1,5 @@
+extends: existence
+message: "State the fact instead of asking a question."
+level: error
+nonword: true
+raw: ["\\?"]

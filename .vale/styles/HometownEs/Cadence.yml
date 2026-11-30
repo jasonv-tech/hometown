@@ -1,0 +1,6 @@
+extends: existence
+message: "Reescribe '%s' como una oración declarativa."
+level: error
+ignorecase: true
+tokens: ["no solo", "no es solo", "más que solo", "ya sea que", "imagina", "el resultado:", "lo mejor", "olvídate de", "di adiós"]
+scope: paragraph

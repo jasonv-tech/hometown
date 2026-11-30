@@ -1,0 +1,6 @@
+extends: existence
+message: "Escribe una oración completa en lugar de una serie de fragmentos cortos."
+level: error
+scope: paragraph
+nonword: true
+raw: ["(?:(?:^|(?<=[.!?])\\s+)(?:\\S+\\s){0,2}\\S+[.!?]){3}"]

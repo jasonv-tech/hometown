@@ -1,0 +1,80 @@
+# SPDX-FileCopyrightText: 2026 Hometown Workforce, LLC
+# SPDX-License-Identifier: FSL-1.1-MIT
+[build-system]
+requires = ["hatchling==1.29.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "hometown-estimator"
+version = "2026.10.1"
+description = "Price home-service jobs from text, photos or a conversation with the Hometown Estimate API."
+readme = "README.md"
+license = "FSL-1.1-MIT"
+license-files = ["LICENSE.md"]
+authors = [{ name = "Hometown Workforce, LLC" }]
+requires-python = ">=3.11"
+dependencies = []
+keywords = ["hometown", "estimate", "home services", "pricing", "api"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Typing :: Typed",
+]
+
+[project.urls]
+Documentation = "https://developers.wfskills.com/docs/sdks/python"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/hometown_estimator"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src", "tests", "README.md", "LICENSE.md", "pyproject.toml"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 120
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["ALL"]
+ignore = [
+  # Pairs ruff documents as incompatible: keep D211 and D212, drop D203 and D213.
+  "D203",
+  "D213",
+  # The formatter owns trailing commas and implicit string concatenation.
+  "COM812",
+  "ISC001",
+]
+
+[tool.ruff.lint.per-file-ignores]
+# Tests assert, and their names and literals are the documentation.
+"tests/**" = ["S101", "PLR2004", "D", "INP001"]
+# Method docstrings open with the contract's operation titles, some of which are noun phrases.
+"src/hometown_estimator/_generated/resources.py" = ["D401"]
+
+[tool.ruff.lint.pylint]
+# Every resource method takes its query parameters as keyword-only arguments, the way the API names them.
+max-args = 8
+
+[tool.ruff.lint.isort]
+known-first-party = ["hometown_estimator"]
+
+[tool.ruff.lint.flake8-copyright]
+notice-rgx = "SPDX-FileCopyrightText: \\d{4} Hometown Workforce, LLC"
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.mypy]
+strict = true
+python_version = "3.11"
+mypy_path = "src"
+files = ["src", "tests"]
+warn_unreachable = true
+# explicit-override is left out: typing.override needs Python 3.12 and the package supports 3.11.
+enable_error_code = ["ignore-without-code", "redundant-expr", "truthy-bool"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra --strict-markers"
+markers = ["contract: talks to a real API; needs HOMETOWN_BASE_URL and HOMETOWN_API_KEY"]

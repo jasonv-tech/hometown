@@ -1,0 +1,31 @@
+{
+    "preset": "laravel",
+    "rules": {
+        "declare_strict_types": true,
+        "strict_comparison": true,
+        "strict_param": true,
+        "no_unused_imports": true,
+        "fully_qualified_strict_types": true,
+        "global_namespace_import": {
+            "import_classes": true,
+            "import_constants": true,
+            "import_functions": true
+        },
+        "no_superfluous_phpdoc_tags": {
+            "allow_mixed": false,
+            "remove_inheritdoc": true
+        },
+        "no_empty_comment": true,
+        "no_empty_phpdoc": true,
+        "single_line_comment_style": true,
+        "void_return": true,
+        "ordered_class_elements": true,
+        "self_accessor": true,
+        "final_internal_class": true
+    },
+    "notPath": [
+        "sdks",
+        "phpstan-baseline.php",
+        "phpstan-baseline.candidate.php"
+    ]
+}

@@ -1,0 +1,51 @@
+{
+  "name": "@hometown-workforce/estimator",
+  "version": "2026.10.1",
+  "description": "Price home-service jobs from text, photos or a conversation with the Hometown Estimate API.",
+  "license": "FSL-1.1-MIT",
+  "author": "Hometown Workforce, LLC",
+  "homepage": "https://developers.wfskills.com/docs/sdks/typescript",
+  "keywords": [
+    "hometown",
+    "estimate",
+    "home services",
+    "pricing",
+    "api"
+  ],
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "LICENSE.md",
+    "README.md"
+  ],
+  "sideEffects": false,
+  "engines": {
+    "node": ">=20.19"
+  },
+  "scripts": {
+    "build": "rm -rf dist && tsc -p tsconfig.build.json && node scripts/declarations.ts",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint --max-warnings 0 . && prettier --check . && knip && depcruise src",
+    "test": "node --test 'test/*.test.ts'",
+    "test:contract": "node --test 'test/contract/*.test.ts'",
+    "test:node20": "npm run build && npx --yes node@20.19.0 scripts/smoke.mjs"
+  },
+  "devDependencies": {
+    "@eslint-community/eslint-plugin-eslint-comments": "4.8.1",
+    "@eslint/js": "9.39.5",
+    "@types/node": "24.10.1",
+    "dependency-cruiser": "18.4.0",
+    "eslint": "9.39.5",
+    "eslint-config-prettier": "10.1.8",
+    "knip": "6.38.0",
+    "prettier": "3.9.9",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.71.1"
+  }
+}

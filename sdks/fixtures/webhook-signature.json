@@ -1,0 +1,9 @@
+{
+    "$comment": "A delivery the Hometown API signed, with the current and the previous secret of a rotation.",
+    "payload": "{\"id\":\"evt_01JA0F3W9K2M7X5N8Q4R6T1V0Z\",\"object\":\"event\",\"type\":\"estimate.completed\",\"api_version\":\"2026-10-05\",\"environment\":\"test\",\"created_at\":\"2026-10-10T15:04:05Z\",\"data\":{\"object\":{\"id\":\"est_01JA0F3V2B8C4D6E8F0G2H4J6K\",\"object\":\"estimate\",\"status\":\"priced\",\"locale\":\"es-MX\",\"question\":\"¿Cuántos metros?\"}}}",
+    "timestamp": 1791645845,
+    "secret": "hwsec_a1b2c3a1b2c3a1b2c3a1b2c3a1b2c3a1b2c3a1b2c3a1b2c3",
+    "previous_secret": "hwsec_0f9e8d0f9e8d0f9e8d0f9e8d0f9e8d0f9e8d0f9e8d0f9e8d",
+    "header": "t=1791645845,v1=f954e41566ef523ca3b85a8a218699f8de72112238c71a4eddb70d5fc701ce5a,v1=46a00c7be56414de91a9c2375dd2289367937d77f660ef07e8499a2211adfcdd",
+    "tolerance_seconds": 300
+}

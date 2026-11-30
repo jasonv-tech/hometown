@@ -1,0 +1,29 @@
+{{>header}}
+
+import { HometownError } from '../errors.ts';
+import type { ErrorInit } from '../errors.ts';
+{{#models}}
+{{#model}}
+{{#vendorExtensions.x-sdk-errors}}
+
+/** {{{title}}} (HTTP {{status}}). */
+export class {{class}} extends HometownError {
+  constructor(init: ErrorInit) {
+    super(init);
+    this.name = '{{class}}';
+  }
+}
+{{/vendorExtensions.x-sdk-errors}}
+{{/model}}
+{{/models}}
+
+/** The typed error for each code of the catalog. A code missing here becomes a plain HometownError. */
+export const errorsByCode: Readonly<Record<string, new (init: ErrorInit) => HometownError>> = {
+{{#models}}
+{{#model}}
+{{#vendorExtensions.x-sdk-errors}}
+  {{code}}: {{class}},
+{{/vendorExtensions.x-sdk-errors}}
+{{/model}}
+{{/models}}
+};

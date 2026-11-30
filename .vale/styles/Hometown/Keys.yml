@@ -1,0 +1,4 @@
+extends: existence
+message: "Write example keys as hw_test_<your_key>."
+level: error
+raw: ["\\bhw_(live|test)_[A-Za-z0-9]{8,}"]

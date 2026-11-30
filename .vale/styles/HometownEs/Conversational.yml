@@ -1,0 +1,5 @@
+extends: existence
+message: "Quita la frase de conversación '%s'."
+level: error
+ignorecase: true
+tokens: ["excelente pregunta", "manos a la obra", "feliz programación", "estamos emocionados", "nos emociona", "sin más preámbulos", "y listo", "eso es todo"]

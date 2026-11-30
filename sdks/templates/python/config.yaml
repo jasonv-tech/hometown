@@ -1,0 +1,24 @@
+# openapi-generator config for the Python SDK. Only the files listed here are kept; the runtime
+# (transport, retries, errors, webhooks) is written by hand in sdks/python/src/hometown_estimator.
+generatorName: python
+additionalProperties:
+  packageName: hometown_estimator
+typeMappings:
+  DateTime: str
+  date: str
+files:
+  models.mustache:
+    templateType: SupportingFiles
+    destinationFilename: models.py
+  resources.mustache:
+    templateType: SupportingFiles
+    destinationFilename: resources.py
+  errors.mustache:
+    templateType: SupportingFiles
+    destinationFilename: errors.py
+  version.mustache:
+    templateType: SupportingFiles
+    destinationFilename: version.py
+  init.mustache:
+    templateType: SupportingFiles
+    destinationFilename: __init__.py

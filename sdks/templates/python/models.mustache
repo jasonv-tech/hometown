@@ -1,0 +1,58 @@
+{{>header}}
+"""The objects the API sends and receives, as TypedDicts: plain dicts, with the keys of the wire."""
+
+from __future__ import annotations
+
+from typing import Literal, NotRequired, TypedDict
+
+__all__ = [
+{{#models}}
+{{#model}}
+{{^vendorExtensions.x-sdk-internal}}
+    "{{classname}}",
+{{/vendorExtensions.x-sdk-internal}}
+{{/model}}
+{{/models}}
+]
+{{#models}}
+{{#model}}
+{{^vendorExtensions.x-sdk-internal}}
+{{#vendorExtensions.x-sdk-python-functional}}
+
+
+{{classname}} = TypedDict(
+    "{{classname}}",
+    {
+{{#vars}}
+        "{{baseName}}": {{^required}}NotRequired[{{/required}}{{>type}}{{#isNullable}} | None{{/isNullable}}{{^required}}]{{/required}},
+{{/vars}}
+    },
+)
+"""The {{classname}} object.{{#vendorExtensions.x-sdk-doc}}{{#-first}}
+
+{{/-first}}{{{.}}}{{^-last}}
+{{/-last}}{{/vendorExtensions.x-sdk-doc}}"""
+{{/vendorExtensions.x-sdk-python-functional}}
+{{^vendorExtensions.x-sdk-python-functional}}
+
+
+class {{classname}}(TypedDict):
+    """The {{classname}} object.{{#vendorExtensions.x-sdk-doc}}{{#-first}}
+
+{{/-first}}    {{{.}}}{{^-last}}
+{{/-last}}{{/vendorExtensions.x-sdk-doc}}{{#vendorExtensions.x-sdk-doc.1}}
+    {{/vendorExtensions.x-sdk-doc.1}}"""
+
+{{#vars}}
+    {{baseName}}: {{^required}}NotRequired[{{/required}}{{>type}}{{#isNullable}} | None{{/isNullable}}{{^required}}]{{/required}}
+{{#vendorExtensions.x-sdk-doc}}
+{{#-first}}    """{{/-first}}{{^-first}}    {{/-first}}{{{.}}}{{#-last}}"""{{/-last}}
+{{/vendorExtensions.x-sdk-doc}}
+{{/vars}}
+{{^vars}}
+    pass
+{{/vars}}
+{{/vendorExtensions.x-sdk-python-functional}}
+{{/vendorExtensions.x-sdk-internal}}
+{{/model}}
+{{/models}}

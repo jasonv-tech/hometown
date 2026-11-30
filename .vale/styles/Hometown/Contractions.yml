@@ -1,0 +1,5 @@
+extends: substitution
+message: "Use '%s' instead of '%s'."
+level: error
+ignorecase: true
+swap: {"don't": "do not", "can't": "cannot", "won't": "will not", "it's": "it is", "you're": "you are", "isn't": "is not", "doesn't": "does not", "we're": "we are", "that's": "that is", "here's": "here is", "let's": "let us"}

@@ -1,0 +1,6 @@
+extends: existence
+message: "Remove the status or promise word '%s'."
+level: error
+ignorecase: true
+tokens: ["coming soon", "TBD", "TODO", "WIP", "work in progress", "for now", "eventually", "hopefully", "stay tuned", "unlimited"]
+raw: ["\\b\\d{2}(\\.\\d+)?\\s?%\\s+(uptime|availability)"]

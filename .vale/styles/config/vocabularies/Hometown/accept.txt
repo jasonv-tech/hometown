@@ -1,0 +1,14 @@
+API key
+Hometown Workforce
+[Ss]ign in
+[Ss]ign-in
+email
+Hometown
+wfskills
+[Ss]andbox
+[Ww]ebhook
+[Ww]ebhooks
+[Ii]dempotency
+Idempotency-Key
+(?:ADR-)?E\d-\d{2}
+Mac

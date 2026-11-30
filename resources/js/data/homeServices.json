@@ -1,0 +1,1886 @@
+[
+    {
+        "keyword": "sink",
+        "variations": [
+            "sink repair",
+            "sink leak",
+            "sink installation",
+            "sink clog",
+            "kitchen sink",
+            "bathroom sink",
+            "sink faucet",
+            "sink drain",
+            "sink replacement",
+            "double sink",
+            "farmhouse sink",
+            "undermount sink",
+            "utility sink",
+            "laundry sink"
+        ],
+        "category": "plumbing"
+    },
+    {
+        "keyword": "faucet",
+        "variations": [
+            "faucet repair",
+            "faucet leak",
+            "faucet replacement",
+            "dripping faucet",
+            "faucet installation",
+            "leaky faucet",
+            "kitchen faucet",
+            "bathroom faucet",
+            "shower faucet",
+            "tub faucet",
+            "outdoor faucet",
+            "touchless faucet"
+        ],
+        "category": "plumbing"
+    },
+    {
+        "keyword": "toilet",
+        "variations": [
+            "toilet repair",
+            "toilet clog",
+            "toilet leak",
+            "toilet installation",
+            "toilet running",
+            "clogged toilet",
+            "toilet replacement",
+            "toilet flapper",
+            "toilet flush",
+            "toilet seat",
+            "bidet installation",
+            "toilet overflow",
+            "toilet wax ring",
+            "toilet valve",
+            "dual flush toilet"
+        ],
+        "category": "plumbing"
+    },
+    {
+        "keyword": "drain",
+        "variations": [
+            "drain cleaning",
+            "drain clog",
+            "slow drain",
+            "drain repair",
+            "blocked drain",
+            "drain unclogging",
+            "floor drain",
+            "shower drain",
+            "bathtub drain",
+            "main drain",
+            "drain snake",
+            "drain camera inspection",
+            "french drain",
+            "drain smell"
+        ],
+        "category": "plumbing"
+    },
+    {
+        "keyword": "pipe",
+        "variations": [
+            "pipe leak",
+            "pipe repair",
+            "burst pipe",
+            "frozen pipe",
+            "pipe replacement",
+            "leaking pipe",
+            "pipe insulation",
+            "pipe corrosion",
+            "copper pipe",
+            "pvc pipe",
+            "galvanized pipe",
+            "sewer pipe",
+            "gas pipe",
+            "pipe rerouting"
+        ],
+        "category": "plumbing"
+    },
+    {
+        "keyword": "water heater",
+        "variations": [
+            "water heater repair",
+            "water heater installation",
+            "hot water issue",
+            "water heater leak",
+            "no hot water",
+            "tankless water heater",
+            "water heater flush",
+            "water heater replacement",
+            "electric water heater",
+            "gas water heater",
+            "water heater thermostat",
+            "water heater anode rod"
+        ],
+        "category": "plumbing"
+    },
+    {
+        "keyword": "shower",
+        "variations": [
+            "shower repair",
+            "shower leak",
+            "shower installation",
+            "shower head replacement",
+            "shower valve",
+            "shower door",
+            "shower tile",
+            "shower pan",
+            "walk-in shower",
+            "shower caulking",
+            "shower diverter",
+            "low water pressure shower"
+        ],
+        "category": "plumbing"
+    },
+    {
+        "keyword": "bathtub",
+        "variations": [
+            "bathtub repair",
+            "bathtub refinishing",
+            "bathtub installation",
+            "bathtub drain",
+            "bathtub faucet",
+            "bathtub caulking",
+            "bathtub leak",
+            "jetted tub repair",
+            "bathtub to shower conversion",
+            "bathtub reglazing"
+        ],
+        "category": "plumbing"
+    },
+    {
+        "keyword": "sump pump",
+        "variations": [
+            "sump pump repair",
+            "sump pump installation",
+            "sump pump replacement",
+            "sump pump maintenance",
+            "sump pump not working",
+            "backup sump pump"
+        ],
+        "category": "plumbing"
+    },
+    {
+        "keyword": "garbage disposal",
+        "variations": [
+            "garbage disposal repair",
+            "disposal not working",
+            "disposal installation",
+            "disposal replacement",
+            "disposal jammed",
+            "disposal leaking",
+            "InSinkErator"
+        ],
+        "category": "plumbing"
+    },
+    {
+        "keyword": "water softener",
+        "variations": [
+            "water softener installation",
+            "water softener repair",
+            "water softener maintenance",
+            "water filtration",
+            "whole house filter",
+            "reverse osmosis"
+        ],
+        "category": "plumbing"
+    },
+    {
+        "keyword": "sewer",
+        "variations": [
+            "sewer line repair",
+            "sewer cleaning",
+            "sewer backup",
+            "sewer camera inspection",
+            "sewer line replacement",
+            "sewer smell",
+            "main sewer line",
+            "sewer rooter"
+        ],
+        "category": "plumbing"
+    },
+    {
+        "keyword": "septic",
+        "variations": [
+            "septic tank pumping",
+            "septic repair",
+            "septic inspection",
+            "septic installation",
+            "septic cleaning",
+            "septic system",
+            "leach field",
+            "septic maintenance"
+        ],
+        "category": "plumbing"
+    },
+    {
+        "keyword": "water pressure",
+        "variations": [
+            "low water pressure",
+            "water pressure regulator",
+            "pressure booster",
+            "well pump pressure",
+            "no water pressure",
+            "high water pressure"
+        ],
+        "category": "plumbing"
+    },
+    {
+        "keyword": "hose bib",
+        "variations": [
+            "hose bib repair",
+            "outdoor spigot",
+            "frost-free hose bib",
+            "hose bib leak",
+            "hose bib replacement",
+            "exterior faucet"
+        ],
+        "category": "plumbing"
+    },
+    {
+        "keyword": "outlet",
+        "variations": [
+            "outlet repair",
+            "outlet not working",
+            "outlet installation",
+            "dead outlet",
+            "outlet replacement",
+            "electrical outlet",
+            "GFCI outlet",
+            "GFI outlet",
+            "outdoor outlet",
+            "USB outlet",
+            "outlet sparking",
+            "outlet cover"
+        ],
+        "category": "electrical"
+    },
+    {
+        "keyword": "switch",
+        "variations": [
+            "light switch",
+            "switch repair",
+            "switch replacement",
+            "dimmer switch",
+            "smart switch",
+            "switch installation",
+            "3-way switch",
+            "toggle switch",
+            "switch not working",
+            "switch sparking",
+            "timer switch",
+            "motion switch"
+        ],
+        "category": "electrical"
+    },
+    {
+        "keyword": "ceiling fan",
+        "variations": [
+            "ceiling fan installation",
+            "ceiling fan repair",
+            "fan not working",
+            "fan replacement",
+            "ceiling fan wiring",
+            "fan wobbling",
+            "fan noise",
+            "remote ceiling fan",
+            "ceiling fan light kit",
+            "outdoor ceiling fan"
+        ],
+        "category": "electrical"
+    },
+    {
+        "keyword": "lighting",
+        "variations": [
+            "light fixture",
+            "light installation",
+            "light repair",
+            "recessed lighting",
+            "outdoor lighting",
+            "led lighting",
+            "track lighting",
+            "pendant light",
+            "chandelier installation",
+            "under cabinet lighting",
+            "landscape lighting",
+            "motion sensor light",
+            "security lighting",
+            "flood lights"
+        ],
+        "category": "electrical"
+    },
+    {
+        "keyword": "wiring",
+        "variations": [
+            "electrical wiring",
+            "wiring repair",
+            "rewiring",
+            "wiring upgrade",
+            "wiring installation",
+            "home rewiring",
+            "aluminum wiring",
+            "knob and tube",
+            "wiring inspection",
+            "outlet wiring",
+            "switch wiring"
+        ],
+        "category": "electrical"
+    },
+    {
+        "keyword": "breaker",
+        "variations": [
+            "circuit breaker",
+            "breaker tripping",
+            "breaker replacement",
+            "breaker box",
+            "electrical panel",
+            "panel upgrade",
+            "breaker keeps tripping",
+            "AFCI breaker",
+            "main breaker",
+            "breaker box installation",
+            "fuse box upgrade"
+        ],
+        "category": "electrical"
+    },
+    {
+        "keyword": "electric panel",
+        "variations": [
+            "panel upgrade",
+            "electrical panel replacement",
+            "200 amp service",
+            "panel inspection",
+            "subpanel installation",
+            "main panel",
+            "breaker panel"
+        ],
+        "category": "electrical"
+    },
+    {
+        "keyword": "smoke detector",
+        "variations": [
+            "smoke detector installation",
+            "smoke alarm",
+            "smoke detector beeping",
+            "smoke detector replacement",
+            "hardwired smoke detector",
+            "carbon monoxide detector",
+            "CO detector",
+            "fire alarm",
+            "smoke detector battery"
+        ],
+        "category": "electrical"
+    },
+    {
+        "keyword": "doorbell",
+        "variations": [
+            "doorbell installation",
+            "doorbell repair",
+            "Ring doorbell",
+            "video doorbell",
+            "wireless doorbell",
+            "doorbell not working",
+            "doorbell wiring",
+            "smart doorbell"
+        ],
+        "category": "electrical"
+    },
+    {
+        "keyword": "EV charger",
+        "variations": [
+            "EV charger installation",
+            "electric car charger",
+            "Tesla charger",
+            "Level 2 charger",
+            "home EV charging",
+            "electric vehicle charger",
+            "charging station installation"
+        ],
+        "category": "electrical"
+    },
+    {
+        "keyword": "generator",
+        "variations": [
+            "generator installation",
+            "generator repair",
+            "standby generator",
+            "whole house generator",
+            "backup generator",
+            "Generac",
+            "generator maintenance",
+            "portable generator hookup",
+            "transfer switch"
+        ],
+        "category": "electrical"
+    },
+    {
+        "keyword": "hot tub",
+        "variations": [
+            "hot tub wiring",
+            "hot tub electrical",
+            "spa wiring",
+            "jacuzzi installation",
+            "hot tub hookup",
+            "220v hot tub",
+            "hot tub disconnect"
+        ],
+        "category": "electrical"
+    },
+    {
+        "keyword": "pool",
+        "variations": [
+            "pool wiring",
+            "pool pump electrical",
+            "pool light",
+            "pool heater wiring",
+            "pool bonding",
+            "pool electrical inspection",
+            "pool equipment wiring"
+        ],
+        "category": "electrical"
+    },
+    {
+        "keyword": "attic fan",
+        "variations": [
+            "attic fan installation",
+            "whole house fan",
+            "attic ventilation",
+            "attic fan repair",
+            "solar attic fan"
+        ],
+        "category": "electrical"
+    },
+    {
+        "keyword": "exhaust fan",
+        "variations": [
+            "exhaust fan installation",
+            "bathroom exhaust fan",
+            "kitchen exhaust fan",
+            "exhaust fan repair",
+            "ventilation fan",
+            "range hood installation"
+        ],
+        "category": "electrical"
+    },
+    {
+        "keyword": "surge protector",
+        "variations": [
+            "whole house surge protector",
+            "surge protection",
+            "lightning protection",
+            "power surge",
+            "surge suppressor installation"
+        ],
+        "category": "electrical"
+    },
+    {
+        "keyword": "AC",
+        "variations": [
+            "AC repair",
+            "AC not cooling",
+            "AC maintenance",
+            "AC installation",
+            "air conditioning",
+            "AC unit",
+            "AC service",
+            "AC tune up",
+            "AC leak",
+            "AC frozen",
+            "AC blowing hot air",
+            "central air",
+            "AC compressor",
+            "AC capacitor",
+            "AC refrigerant",
+            "freon",
+            "AC coil cleaning"
+        ],
+        "category": "hvac"
+    },
+    {
+        "keyword": "heating",
+        "variations": [
+            "heater repair",
+            "furnace repair",
+            "heating not working",
+            "heat pump",
+            "heating maintenance",
+            "no heat",
+            "furnace installation",
+            "furnace tune up",
+            "furnace not working",
+            "pilot light",
+            "heating system",
+            "forced air heating"
+        ],
+        "category": "hvac"
+    },
+    {
+        "keyword": "thermostat",
+        "variations": [
+            "thermostat installation",
+            "smart thermostat",
+            "thermostat repair",
+            "thermostat replacement",
+            "thermostat programming",
+            "Nest thermostat",
+            "Ecobee",
+            "Honeywell thermostat",
+            "thermostat not working",
+            "wifi thermostat"
+        ],
+        "category": "hvac"
+    },
+    {
+        "keyword": "duct",
+        "variations": [
+            "duct cleaning",
+            "duct repair",
+            "air duct",
+            "ductwork",
+            "duct sealing",
+            "duct installation",
+            "duct insulation",
+            "flex duct",
+            "ductwork repair",
+            "return duct",
+            "supply duct",
+            "duct leaks"
+        ],
+        "category": "hvac"
+    },
+    {
+        "keyword": "mini split",
+        "variations": [
+            "mini split installation",
+            "ductless mini split",
+            "mini split repair",
+            "ductless AC",
+            "mini split maintenance",
+            "Mitsubishi mini split",
+            "multi zone mini split"
+        ],
+        "category": "hvac"
+    },
+    {
+        "keyword": "heat pump",
+        "variations": [
+            "heat pump repair",
+            "heat pump installation",
+            "heat pump not heating",
+            "heat pump not cooling",
+            "heat pump maintenance",
+            "geothermal heat pump"
+        ],
+        "category": "hvac"
+    },
+    {
+        "keyword": "boiler",
+        "variations": [
+            "boiler repair",
+            "boiler installation",
+            "boiler maintenance",
+            "boiler not working",
+            "boiler leak",
+            "steam boiler",
+            "hot water boiler",
+            "boiler pressure"
+        ],
+        "category": "hvac"
+    },
+    {
+        "keyword": "radiator",
+        "variations": [
+            "radiator repair",
+            "radiator not heating",
+            "radiator leak",
+            "radiator bleed",
+            "baseboard heater",
+            "radiator replacement",
+            "steam radiator"
+        ],
+        "category": "hvac"
+    },
+    {
+        "keyword": "air filter",
+        "variations": [
+            "air filter replacement",
+            "HVAC filter",
+            "furnace filter",
+            "AC filter",
+            "HEPA filter",
+            "air purifier",
+            "whole house air filtration"
+        ],
+        "category": "hvac"
+    },
+    {
+        "keyword": "ventilation",
+        "variations": [
+            "ventilation system",
+            "attic ventilation",
+            "crawl space ventilation",
+            "HRV installation",
+            "ERV installation",
+            "fresh air ventilation"
+        ],
+        "category": "hvac"
+    },
+    {
+        "keyword": "humidifier",
+        "variations": [
+            "whole house humidifier",
+            "humidifier installation",
+            "humidifier repair",
+            "dehumidifier",
+            "humidity control",
+            "furnace humidifier"
+        ],
+        "category": "hvac"
+    },
+    {
+        "keyword": "zoning",
+        "variations": [
+            "HVAC zoning",
+            "zone system",
+            "zoning dampers",
+            "multi zone system",
+            "zone control",
+            "temperature zoning"
+        ],
+        "category": "hvac"
+    },
+    {
+        "keyword": "cleaning",
+        "variations": [
+            "house cleaning",
+            "deep cleaning",
+            "move-in cleaning",
+            "move-out cleaning",
+            "regular cleaning",
+            "home cleaning",
+            "apartment cleaning",
+            "maid service",
+            "weekly cleaning",
+            "bi-weekly cleaning",
+            "one-time cleaning",
+            "spring cleaning",
+            "post construction cleaning",
+            "holiday cleaning"
+        ],
+        "category": "cleaning"
+    },
+    {
+        "keyword": "carpet",
+        "variations": [
+            "carpet cleaning",
+            "carpet stain",
+            "carpet shampoo",
+            "rug cleaning",
+            "carpet steam cleaning",
+            "carpet deodorizing",
+            "pet stain removal",
+            "carpet stretching",
+            "carpet repair",
+            "oriental rug cleaning"
+        ],
+        "category": "cleaning"
+    },
+    {
+        "keyword": "window",
+        "variations": [
+            "window cleaning",
+            "window washing",
+            "glass cleaning",
+            "screen cleaning",
+            "window repair",
+            "storm window cleaning",
+            "skylight cleaning",
+            "commercial window cleaning",
+            "high rise window cleaning"
+        ],
+        "category": "cleaning"
+    },
+    {
+        "keyword": "pressure washing",
+        "variations": [
+            "pressure washing",
+            "power washing",
+            "driveway cleaning",
+            "deck cleaning",
+            "patio cleaning",
+            "house washing",
+            "siding cleaning",
+            "concrete cleaning",
+            "fence washing",
+            "roof washing",
+            "gutter cleaning"
+        ],
+        "category": "cleaning"
+    },
+    {
+        "keyword": "air duct",
+        "variations": [
+            "air duct cleaning",
+            "vent cleaning",
+            "dryer vent cleaning",
+            "HVAC cleaning",
+            "ductwork cleaning",
+            "return vent cleaning"
+        ],
+        "category": "cleaning"
+    },
+    {
+        "keyword": "upholstery",
+        "variations": [
+            "upholstery cleaning",
+            "couch cleaning",
+            "sofa cleaning",
+            "furniture cleaning",
+            "chair cleaning",
+            "mattress cleaning",
+            "fabric cleaning"
+        ],
+        "category": "cleaning"
+    },
+    {
+        "keyword": "tile",
+        "variations": [
+            "tile cleaning",
+            "grout cleaning",
+            "tile and grout",
+            "floor tile cleaning",
+            "shower tile cleaning",
+            "grout sealing",
+            "tile restoration"
+        ],
+        "category": "cleaning"
+    },
+    {
+        "keyword": "hardwood",
+        "variations": [
+            "hardwood floor cleaning",
+            "wood floor cleaning",
+            "hardwood polishing",
+            "hardwood refinishing",
+            "hardwood restoration",
+            "bamboo floor cleaning"
+        ],
+        "category": "cleaning"
+    },
+    {
+        "keyword": "pool cleaning",
+        "variations": [
+            "pool cleaning",
+            "pool maintenance",
+            "pool service",
+            "pool vacuuming",
+            "pool chemical balance",
+            "green pool cleaning",
+            "algae removal"
+        ],
+        "category": "cleaning"
+    },
+    {
+        "keyword": "gutter",
+        "variations": [
+            "gutter cleaning",
+            "gutter guard",
+            "gutter repair",
+            "gutter installation",
+            "downspout cleaning",
+            "gutter flush",
+            "leaf removal"
+        ],
+        "category": "cleaning"
+    },
+    {
+        "keyword": "junk removal",
+        "variations": [
+            "junk removal",
+            "trash removal",
+            "debris removal",
+            "furniture removal",
+            "appliance removal",
+            "estate cleanout",
+            "garage cleanout",
+            "hoarding cleanup"
+        ],
+        "category": "cleaning"
+    },
+    {
+        "keyword": "lawn",
+        "variations": [
+            "lawn mowing",
+            "lawn care",
+            "grass cutting",
+            "yard work",
+            "lawn maintenance",
+            "lawn service",
+            "lawn edging",
+            "lawn aeration",
+            "lawn fertilization",
+            "lawn seeding",
+            "lawn overseeding",
+            "lawn dethatching",
+            "weed control",
+            "lawn weed treatment"
+        ],
+        "category": "lawn"
+    },
+    {
+        "keyword": "tree",
+        "variations": [
+            "tree trimming",
+            "tree removal",
+            "tree pruning",
+            "tree cutting",
+            "branch removal",
+            "stump removal",
+            "stump grinding",
+            "tree service",
+            "dead tree removal",
+            "emergency tree removal",
+            "tree shaping",
+            "palm tree trimming",
+            "fruit tree pruning"
+        ],
+        "category": "lawn"
+    },
+    {
+        "keyword": "landscaping",
+        "variations": [
+            "landscaping service",
+            "garden design",
+            "planting",
+            "mulching",
+            "yard design",
+            "landscape maintenance",
+            "landscape installation",
+            "flower bed",
+            "shrub planting",
+            "bush trimming",
+            "hedge trimming",
+            "landscape lighting",
+            "hardscaping",
+            "softscaping"
+        ],
+        "category": "lawn"
+    },
+    {
+        "keyword": "irrigation",
+        "variations": [
+            "sprinkler repair",
+            "irrigation system",
+            "sprinkler installation",
+            "sprinkler head",
+            "watering system",
+            "drip irrigation",
+            "sprinkler blowout",
+            "sprinkler winterization",
+            "irrigation timer",
+            "zone repair"
+        ],
+        "category": "lawn"
+    },
+    {
+        "keyword": "fence",
+        "variations": [
+            "fence repair",
+            "fence installation",
+            "fence painting",
+            "fence staining",
+            "fence replacement",
+            "wood fence",
+            "vinyl fence",
+            "chain link fence",
+            "privacy fence",
+            "fence post",
+            "gate repair",
+            "gate installation"
+        ],
+        "category": "lawn"
+    },
+    {
+        "keyword": "deck",
+        "variations": [
+            "deck repair",
+            "deck building",
+            "deck staining",
+            "deck sealing",
+            "deck replacement",
+            "deck boards",
+            "deck railing",
+            "composite deck",
+            "deck restoration",
+            "deck cleaning",
+            "deck refinishing"
+        ],
+        "category": "lawn"
+    },
+    {
+        "keyword": "patio",
+        "variations": [
+            "patio installation",
+            "patio repair",
+            "patio pavers",
+            "concrete patio",
+            "paver patio",
+            "patio extension",
+            "patio cover",
+            "stamped concrete patio"
+        ],
+        "category": "lawn"
+    },
+    {
+        "keyword": "retaining wall",
+        "variations": [
+            "retaining wall",
+            "retaining wall repair",
+            "stone wall",
+            "block wall",
+            "garden wall",
+            "landscape wall",
+            "wall installation"
+        ],
+        "category": "lawn"
+    },
+    {
+        "keyword": "sod",
+        "variations": [
+            "sod installation",
+            "sod laying",
+            "new lawn",
+            "grass installation",
+            "turf installation",
+            "lawn replacement",
+            "sod repair"
+        ],
+        "category": "lawn"
+    },
+    {
+        "keyword": "drainage",
+        "variations": [
+            "yard drainage",
+            "french drain",
+            "drainage system",
+            "grading",
+            "water drainage",
+            "standing water",
+            "drainage solution",
+            "dry well"
+        ],
+        "category": "lawn"
+    },
+    {
+        "keyword": "leaf",
+        "variations": [
+            "leaf removal",
+            "leaf cleanup",
+            "fall cleanup",
+            "yard cleanup",
+            "leaf blowing",
+            "leaf collection",
+            "seasonal cleanup"
+        ],
+        "category": "lawn"
+    },
+    {
+        "keyword": "snow",
+        "variations": [
+            "snow removal",
+            "snow plowing",
+            "ice removal",
+            "driveway snow removal",
+            "sidewalk snow removal",
+            "salting",
+            "de-icing",
+            "snow shoveling"
+        ],
+        "category": "lawn"
+    },
+    {
+        "keyword": "outdoor kitchen",
+        "variations": [
+            "outdoor kitchen",
+            "BBQ installation",
+            "grill installation",
+            "outdoor cooking",
+            "built-in grill",
+            "outdoor countertop"
+        ],
+        "category": "lawn"
+    },
+    {
+        "keyword": "pergola",
+        "variations": [
+            "pergola installation",
+            "pergola building",
+            "arbor installation",
+            "gazebo",
+            "shade structure",
+            "patio cover installation"
+        ],
+        "category": "lawn"
+    },
+    {
+        "keyword": "paint",
+        "variations": [
+            "interior painting",
+            "exterior painting",
+            "room painting",
+            "wall painting",
+            "cabinet painting",
+            "house painting",
+            "bedroom painting",
+            "living room painting",
+            "kitchen painting",
+            "bathroom painting",
+            "ceiling painting",
+            "trim painting",
+            "door painting",
+            "accent wall",
+            "whole house painting"
+        ],
+        "category": "painting"
+    },
+    {
+        "keyword": "stain",
+        "variations": [
+            "deck staining",
+            "fence staining",
+            "wood staining",
+            "stain removal",
+            "cabinet staining",
+            "furniture staining",
+            "exterior staining"
+        ],
+        "category": "painting"
+    },
+    {
+        "keyword": "drywall",
+        "variations": [
+            "drywall repair",
+            "hole in wall",
+            "drywall patch",
+            "wall repair",
+            "drywall installation",
+            "drywall finishing",
+            "drywall texture",
+            "popcorn ceiling removal",
+            "ceiling repair",
+            "drywall cracks"
+        ],
+        "category": "painting"
+    },
+    {
+        "keyword": "wallpaper",
+        "variations": [
+            "wallpaper removal",
+            "wallpaper installation",
+            "wallpaper hanging",
+            "accent wallpaper",
+            "wallpaper stripping",
+            "wall covering"
+        ],
+        "category": "painting"
+    },
+    {
+        "keyword": "texture",
+        "variations": [
+            "texture coating",
+            "orange peel texture",
+            "knockdown texture",
+            "skip trowel",
+            "smooth wall",
+            "ceiling texture",
+            "texture repair"
+        ],
+        "category": "painting"
+    },
+    {
+        "keyword": "epoxy",
+        "variations": [
+            "epoxy floor",
+            "garage floor epoxy",
+            "epoxy coating",
+            "floor coating",
+            "concrete epoxy",
+            "epoxy finish"
+        ],
+        "category": "painting"
+    },
+    {
+        "keyword": "washer",
+        "variations": [
+            "washer repair",
+            "washing machine",
+            "washer not draining",
+            "washer not spinning",
+            "washer installation",
+            "washer leak",
+            "front load washer",
+            "top load washer",
+            "washer vibrating",
+            "washer not starting",
+            "washer noise"
+        ],
+        "category": "appliance"
+    },
+    {
+        "keyword": "dryer",
+        "variations": [
+            "dryer repair",
+            "dryer not heating",
+            "dryer vent cleaning",
+            "dryer installation",
+            "dryer maintenance",
+            "dryer vent installation",
+            "gas dryer",
+            "electric dryer",
+            "dryer not drying",
+            "dryer making noise",
+            "dryer drum"
+        ],
+        "category": "appliance"
+    },
+    {
+        "keyword": "refrigerator",
+        "variations": [
+            "refrigerator repair",
+            "fridge not cooling",
+            "refrigerator leak",
+            "fridge repair",
+            "refrigerator maintenance",
+            "ice maker repair",
+            "freezer repair",
+            "refrigerator not working",
+            "fridge compressor",
+            "refrigerator noise"
+        ],
+        "category": "appliance"
+    },
+    {
+        "keyword": "dishwasher",
+        "variations": [
+            "dishwasher repair",
+            "dishwasher installation",
+            "dishwasher not draining",
+            "dishwasher leak",
+            "dishwasher not cleaning",
+            "dishwasher replacement",
+            "dishwasher noise",
+            "dishwasher door",
+            "dishwasher pump"
+        ],
+        "category": "appliance"
+    },
+    {
+        "keyword": "oven",
+        "variations": [
+            "oven repair",
+            "oven not heating",
+            "stove repair",
+            "range repair",
+            "oven installation",
+            "oven door",
+            "oven element",
+            "gas oven",
+            "electric oven",
+            "convection oven",
+            "double oven"
+        ],
+        "category": "appliance"
+    },
+    {
+        "keyword": "microwave",
+        "variations": [
+            "microwave repair",
+            "microwave installation",
+            "over the range microwave",
+            "built-in microwave",
+            "microwave not heating",
+            "microwave replacement"
+        ],
+        "category": "appliance"
+    },
+    {
+        "keyword": "cooktop",
+        "variations": [
+            "cooktop repair",
+            "cooktop installation",
+            "gas cooktop",
+            "electric cooktop",
+            "induction cooktop",
+            "cooktop replacement",
+            "burner repair"
+        ],
+        "category": "appliance"
+    },
+    {
+        "keyword": "range hood",
+        "variations": [
+            "range hood installation",
+            "vent hood",
+            "exhaust hood",
+            "kitchen hood",
+            "range hood repair",
+            "hood vent cleaning",
+            "range hood replacement"
+        ],
+        "category": "appliance"
+    },
+    {
+        "keyword": "wine cooler",
+        "variations": [
+            "wine cooler repair",
+            "wine fridge",
+            "beverage cooler",
+            "wine cooler installation",
+            "wine refrigerator"
+        ],
+        "category": "appliance"
+    },
+    {
+        "keyword": "ice maker",
+        "variations": [
+            "ice maker repair",
+            "ice machine",
+            "ice maker not working",
+            "ice maker installation",
+            "ice maker leak",
+            "standalone ice maker"
+        ],
+        "category": "appliance"
+    },
+    {
+        "keyword": "door",
+        "variations": [
+            "door repair",
+            "door installation",
+            "door lock",
+            "door hinge",
+            "door replacement",
+            "door frame",
+            "interior door",
+            "exterior door",
+            "storm door",
+            "screen door",
+            "sliding door",
+            "french door",
+            "pocket door",
+            "door trim"
+        ],
+        "category": "handyman"
+    },
+    {
+        "keyword": "window",
+        "variations": [
+            "window repair",
+            "window replacement",
+            "window installation",
+            "broken window",
+            "window screen",
+            "window seal",
+            "foggy window",
+            "window frame",
+            "double pane window",
+            "window caulking",
+            "window lock"
+        ],
+        "category": "handyman"
+    },
+    {
+        "keyword": "furniture",
+        "variations": [
+            "furniture assembly",
+            "IKEA assembly",
+            "furniture repair",
+            "furniture installation",
+            "furniture moving",
+            "bed assembly",
+            "desk assembly",
+            "bookshelf assembly",
+            "wardrobe assembly",
+            "patio furniture assembly"
+        ],
+        "category": "handyman"
+    },
+    {
+        "keyword": "shelving",
+        "variations": [
+            "shelf installation",
+            "shelving unit",
+            "floating shelves",
+            "closet shelving",
+            "garage shelving",
+            "wall shelves",
+            "pantry shelving",
+            "bookshelf"
+        ],
+        "category": "handyman"
+    },
+    {
+        "keyword": "TV",
+        "variations": [
+            "TV mounting",
+            "TV installation",
+            "TV wall mount",
+            "home theater",
+            "TV bracket",
+            "TV setup",
+            "soundbar installation",
+            "projector mounting"
+        ],
+        "category": "handyman"
+    },
+    {
+        "keyword": "garage",
+        "variations": [
+            "garage door repair",
+            "garage door opener",
+            "garage organization",
+            "garage door installation",
+            "garage door spring",
+            "garage door cable",
+            "garage shelving",
+            "garage storage",
+            "garage floor"
+        ],
+        "category": "handyman"
+    },
+    {
+        "keyword": "lock",
+        "variations": [
+            "lock repair",
+            "lock replacement",
+            "door lock",
+            "deadbolt installation",
+            "smart lock",
+            "locksmith",
+            "rekey locks",
+            "lock change",
+            "keyless entry"
+        ],
+        "category": "handyman"
+    },
+    {
+        "keyword": "caulking",
+        "variations": [
+            "caulking",
+            "recaulking",
+            "bathroom caulk",
+            "shower caulk",
+            "tub caulk",
+            "window caulking",
+            "door caulking",
+            "silicone caulk"
+        ],
+        "category": "handyman"
+    },
+    {
+        "keyword": "weatherstripping",
+        "variations": [
+            "weatherstripping",
+            "door seal",
+            "window seal",
+            "draft stopper",
+            "door sweep",
+            "weather seal",
+            "air sealing"
+        ],
+        "category": "handyman"
+    },
+    {
+        "keyword": "crown molding",
+        "variations": [
+            "crown molding",
+            "molding installation",
+            "trim work",
+            "baseboard",
+            "chair rail",
+            "wainscoting",
+            "decorative molding",
+            "ceiling molding"
+        ],
+        "category": "handyman"
+    },
+    {
+        "keyword": "tile",
+        "variations": [
+            "tile installation",
+            "tile repair",
+            "bathroom tile",
+            "kitchen tile",
+            "floor tile",
+            "backsplash tile",
+            "shower tile",
+            "grout repair",
+            "tile replacement",
+            "ceramic tile",
+            "porcelain tile"
+        ],
+        "category": "handyman"
+    },
+    {
+        "keyword": "flooring",
+        "variations": [
+            "flooring installation",
+            "floor repair",
+            "laminate flooring",
+            "vinyl flooring",
+            "hardwood flooring",
+            "tile flooring",
+            "LVP flooring",
+            "engineered wood",
+            "floor replacement",
+            "subfloor repair",
+            "floor leveling"
+        ],
+        "category": "handyman"
+    },
+    {
+        "keyword": "stairs",
+        "variations": [
+            "stair repair",
+            "stair railing",
+            "banister repair",
+            "stair tread",
+            "staircase",
+            "handrail installation",
+            "stair nosing",
+            "stair carpet"
+        ],
+        "category": "handyman"
+    },
+    {
+        "keyword": "closet",
+        "variations": [
+            "closet organization",
+            "closet installation",
+            "closet shelving",
+            "walk-in closet",
+            "closet system",
+            "closet doors",
+            "closet rod"
+        ],
+        "category": "handyman"
+    },
+    {
+        "keyword": "attic",
+        "variations": [
+            "attic insulation",
+            "attic access",
+            "attic stairs",
+            "attic ladder",
+            "attic storage",
+            "attic ventilation",
+            "attic fan"
+        ],
+        "category": "handyman"
+    },
+    {
+        "keyword": "insulation",
+        "variations": [
+            "insulation installation",
+            "attic insulation",
+            "wall insulation",
+            "blown-in insulation",
+            "foam insulation",
+            "crawl space insulation",
+            "fiberglass insulation",
+            "spray foam"
+        ],
+        "category": "handyman"
+    },
+    {
+        "keyword": "driveway",
+        "variations": [
+            "driveway repair",
+            "driveway sealing",
+            "driveway crack repair",
+            "asphalt driveway",
+            "concrete driveway",
+            "driveway resurfacing",
+            "driveway paving",
+            "gravel driveway"
+        ],
+        "category": "handyman"
+    },
+    {
+        "keyword": "concrete",
+        "variations": [
+            "concrete repair",
+            "concrete pouring",
+            "concrete slab",
+            "concrete crack",
+            "concrete leveling",
+            "concrete staining",
+            "concrete sealing",
+            "sidewalk repair",
+            "concrete steps"
+        ],
+        "category": "handyman"
+    },
+    {
+        "keyword": "mailbox",
+        "variations": [
+            "mailbox installation",
+            "mailbox repair",
+            "mailbox post",
+            "new mailbox",
+            "mailbox replacement",
+            "brick mailbox"
+        ],
+        "category": "handyman"
+    },
+    {
+        "keyword": "screen",
+        "variations": [
+            "screen repair",
+            "screen replacement",
+            "window screen",
+            "door screen",
+            "patio screen",
+            "screen enclosure",
+            "pool screen",
+            "screened porch"
+        ],
+        "category": "handyman"
+    },
+    {
+        "keyword": "blinds",
+        "variations": [
+            "blinds installation",
+            "blinds repair",
+            "window blinds",
+            "shades",
+            "shutters",
+            "curtain rod",
+            "drapes",
+            "motorized blinds"
+        ],
+        "category": "handyman"
+    },
+    {
+        "keyword": "mirror",
+        "variations": [
+            "mirror installation",
+            "mirror hanging",
+            "bathroom mirror",
+            "wall mirror",
+            "mirror mounting",
+            "frameless mirror"
+        ],
+        "category": "handyman"
+    },
+    {
+        "keyword": "picture",
+        "variations": [
+            "picture hanging",
+            "art installation",
+            "gallery wall",
+            "heavy picture",
+            "mirror hanging",
+            "frame mounting"
+        ],
+        "category": "handyman"
+    },
+    {
+        "keyword": "baby proofing",
+        "variations": [
+            "baby proofing",
+            "childproofing",
+            "cabinet locks",
+            "outlet covers",
+            "baby gate installation",
+            "stair gate",
+            "corner guards"
+        ],
+        "category": "handyman"
+    },
+    {
+        "keyword": "grab bar",
+        "variations": [
+            "grab bar installation",
+            "safety bar",
+            "bathroom grab bar",
+            "shower bar",
+            "handicap bar",
+            "accessibility"
+        ],
+        "category": "handyman"
+    },
+    {
+        "keyword": "roof",
+        "variations": [
+            "roof repair",
+            "roof leak",
+            "roof replacement",
+            "roofing",
+            "roof inspection",
+            "shingle repair",
+            "flat roof",
+            "metal roof",
+            "tile roof",
+            "roof maintenance",
+            "roof coating",
+            "emergency roof repair",
+            "storm damage roof"
+        ],
+        "category": "roofing"
+    },
+    {
+        "keyword": "shingle",
+        "variations": [
+            "shingle repair",
+            "shingle replacement",
+            "missing shingles",
+            "asphalt shingles",
+            "architectural shingles",
+            "shingle blow off"
+        ],
+        "category": "roofing"
+    },
+    {
+        "keyword": "gutter",
+        "variations": [
+            "gutter repair",
+            "gutter installation",
+            "gutter replacement",
+            "seamless gutter",
+            "gutter guard installation",
+            "downspout",
+            "gutter cleaning"
+        ],
+        "category": "roofing"
+    },
+    {
+        "keyword": "skylight",
+        "variations": [
+            "skylight installation",
+            "skylight repair",
+            "skylight leak",
+            "skylight replacement",
+            "sun tunnel",
+            "roof window"
+        ],
+        "category": "roofing"
+    },
+    {
+        "keyword": "chimney",
+        "variations": [
+            "chimney repair",
+            "chimney cleaning",
+            "chimney cap",
+            "chimney sweep",
+            "chimney flashing",
+            "chimney crown",
+            "chimney liner"
+        ],
+        "category": "roofing"
+    },
+    {
+        "keyword": "siding",
+        "variations": [
+            "siding repair",
+            "siding installation",
+            "siding replacement",
+            "vinyl siding",
+            "wood siding",
+            "fiber cement siding",
+            "siding cleaning"
+        ],
+        "category": "roofing"
+    },
+    {
+        "keyword": "soffit",
+        "variations": [
+            "soffit repair",
+            "soffit installation",
+            "fascia repair",
+            "soffit and fascia",
+            "soffit vent",
+            "aluminum soffit"
+        ],
+        "category": "roofing"
+    },
+    {
+        "keyword": "pest",
+        "variations": [
+            "pest control",
+            "exterminator",
+            "bug spray",
+            "insect control",
+            "pest removal",
+            "pest inspection",
+            "pest prevention",
+            "integrated pest management"
+        ],
+        "category": "pest"
+    },
+    {
+        "keyword": "termite",
+        "variations": [
+            "termite inspection",
+            "termite treatment",
+            "termite control",
+            "termite damage",
+            "termite prevention",
+            "termite fumigation"
+        ],
+        "category": "pest"
+    },
+    {
+        "keyword": "rodent",
+        "variations": [
+            "rodent control",
+            "mouse removal",
+            "rat removal",
+            "mice control",
+            "rodent proofing",
+            "mouse trapping",
+            "rat exterminator"
+        ],
+        "category": "pest"
+    },
+    {
+        "keyword": "ant",
+        "variations": [
+            "ant control",
+            "ant removal",
+            "ant treatment",
+            "carpenter ant",
+            "fire ant",
+            "ant infestation"
+        ],
+        "category": "pest"
+    },
+    {
+        "keyword": "bed bug",
+        "variations": [
+            "bed bug treatment",
+            "bed bug removal",
+            "bed bug inspection",
+            "bed bug exterminator",
+            "bed bug heat treatment"
+        ],
+        "category": "pest"
+    },
+    {
+        "keyword": "mosquito",
+        "variations": [
+            "mosquito control",
+            "mosquito treatment",
+            "mosquito spray",
+            "mosquito misting system",
+            "mosquito fogging"
+        ],
+        "category": "pest"
+    },
+    {
+        "keyword": "wildlife",
+        "variations": [
+            "wildlife removal",
+            "animal removal",
+            "raccoon removal",
+            "squirrel removal",
+            "bat removal",
+            "bird removal",
+            "opossum removal",
+            "snake removal"
+        ],
+        "category": "pest"
+    },
+    {
+        "keyword": "security",
+        "variations": [
+            "security system",
+            "alarm system",
+            "home security",
+            "security camera",
+            "security installation",
+            "motion sensor",
+            "security monitoring"
+        ],
+        "category": "security"
+    },
+    {
+        "keyword": "camera",
+        "variations": [
+            "security camera",
+            "surveillance camera",
+            "doorbell camera",
+            "outdoor camera",
+            "indoor camera",
+            "camera installation",
+            "CCTV",
+            "Ring camera"
+        ],
+        "category": "security"
+    },
+    {
+        "keyword": "smart home",
+        "variations": [
+            "smart home installation",
+            "home automation",
+            "smart device setup",
+            "Alexa setup",
+            "Google Home",
+            "smart speaker",
+            "smart home hub"
+        ],
+        "category": "security"
+    },
+    {
+        "keyword": "safe",
+        "variations": [
+            "safe installation",
+            "gun safe",
+            "home safe",
+            "safe mounting",
+            "floor safe",
+            "wall safe"
+        ],
+        "category": "security"
+    },
+    {
+        "keyword": "moving",
+        "variations": [
+            "moving service",
+            "movers",
+            "furniture moving",
+            "local moving",
+            "long distance moving",
+            "apartment moving",
+            "house moving",
+            "piano moving",
+            "heavy item moving"
+        ],
+        "category": "moving"
+    },
+    {
+        "keyword": "packing",
+        "variations": [
+            "packing service",
+            "unpacking",
+            "moving boxes",
+            "packing help",
+            "fragile packing",
+            "professional packing"
+        ],
+        "category": "moving"
+    },
+    {
+        "keyword": "delivery",
+        "variations": [
+            "furniture delivery",
+            "appliance delivery",
+            "heavy item delivery",
+            "same day delivery",
+            "white glove delivery"
+        ],
+        "category": "moving"
+    }
+]

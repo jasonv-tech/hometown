@@ -1,0 +1,1276 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Hometown Workforce Estimate API",
+    "version": "2026-10-05",
+    "description": "Estimates for home-service jobs: send what the customer wrote, the conversation so far, or photos, and get the hours, the rate, a step-by-step breakdown and a price range, priced by the same engine as Hometown Workforce's own chat.\n\nAuthenticate with `Authorization: Bearer hw_live_…` (or `hw_test_…`). A test key never spends credits and answers the `sandbox:` inputs without calling the model. Every POST to /v1/estimates needs an `Idempotency-Key`. Errors are `application/problem+json` with a stable `code`."
+  },
+  "servers": [
+    {
+      "url": "https://api.wfskills.com/v1"
+    }
+  ],
+  "security": [
+    {
+      "bearer": []
+    }
+  ],
+  "paths": {
+    "/estimates": {
+      "post": {
+        "operationId": "createEstimate",
+        "summary": "Estimate a job",
+        "description": "10 credits for text or a conversation, 25 with photos. A priced, needs_detail, unsupported or unclear answer spends them; any 4xx or 5xx does not. A test key never spends credits; input.text starting with `sandbox:` answers from the sandbox.",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/IdempotencyKey"
+          },
+          {
+            "$ref": "#/components/parameters/Version"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateEstimate"
+              },
+              "example": {
+                "input": {
+                  "text": "Install 100 linear feet of wood privacy fence, 6 ft tall"
+                },
+                "region": "US-MS",
+                "metadata": {
+                  "order_ref": "A-1042"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The estimate.",
+            "headers": {
+              "X-Credits-Used": {
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "X-Credits-Remaining": {
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Estimate"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Problem"
+          },
+          "402": {
+            "$ref": "#/components/responses/Problem"
+          },
+          "409": {
+            "$ref": "#/components/responses/Problem"
+          },
+          "413": {
+            "$ref": "#/components/responses/Problem"
+          },
+          "415": {
+            "$ref": "#/components/responses/Problem"
+          },
+          "422": {
+            "$ref": "#/components/responses/Problem"
+          },
+          "503": {
+            "$ref": "#/components/responses/Problem"
+          },
+          "401": {
+            "$ref": "#/components/responses/Problem"
+          },
+          "403": {
+            "$ref": "#/components/responses/Problem"
+          },
+          "429": {
+            "$ref": "#/components/responses/Problem"
+          },
+          "500": {
+            "$ref": "#/components/responses/Problem"
+          }
+        }
+      },
+      "get": {
+        "operationId": "listEstimates",
+        "summary": "List estimates, newest first",
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 20
+            }
+          },
+          {
+            "name": "starting_after",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "description": "The id of the last estimate of the previous page."
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "schema": {
+              "$ref": "#/components/schemas/EstimateStatus"
+            }
+          },
+          {
+            "name": "from",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          },
+          {
+            "name": "to",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "A page of estimates.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EstimateList"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Problem"
+          },
+          "401": {
+            "$ref": "#/components/responses/Problem"
+          },
+          "403": {
+            "$ref": "#/components/responses/Problem"
+          },
+          "429": {
+            "$ref": "#/components/responses/Problem"
+          },
+          "500": {
+            "$ref": "#/components/responses/Problem"
+          }
+        }
+      }
+    },
+    "/estimates/{id}": {
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "example": "est_01J8Z3Y6Q4…"
+          }
+        }
+      ],
+      "get": {
+        "operationId": "getEstimate",
+        "summary": "Get an estimate",
+        "responses": {
+          "200": {
+            "description": "The estimate.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Estimate"
+                }
+              }
+            }
+          },
+          "404": {
+            "$ref": "#/components/responses/Problem"
+          },
+          "401": {
+            "$ref": "#/components/responses/Problem"
+          },
+          "403": {
+            "$ref": "#/components/responses/Problem"
+          },
+          "429": {
+            "$ref": "#/components/responses/Problem"
+          },
+          "500": {
+            "$ref": "#/components/responses/Problem"
+          }
+        }
+      },
+      "delete": {
+        "operationId": "deleteEstimate",
+        "summary": "Delete an estimate and everything it held, at once",
+        "responses": {
+          "204": {
+            "description": "Deleted."
+          },
+          "404": {
+            "$ref": "#/components/responses/Problem"
+          },
+          "401": {
+            "$ref": "#/components/responses/Problem"
+          },
+          "403": {
+            "$ref": "#/components/responses/Problem"
+          },
+          "429": {
+            "$ref": "#/components/responses/Problem"
+          },
+          "500": {
+            "$ref": "#/components/responses/Problem"
+          }
+        }
+      }
+    },
+    "/estimates/{id}/follow-up": {
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "post": {
+        "operationId": "followUpEstimate",
+        "summary": "Answer an estimate's question and estimate again",
+        "description": "5 credits. The earlier exchange is carried over; send only what the customer says now.",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/IdempotencyKey"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FollowUp"
+              },
+              "example": {
+                "input": {
+                  "messages": [
+                    {
+                      "role": "customer",
+                      "content": "About 100 feet"
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The new estimate.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Estimate"
+                }
+              }
+            }
+          },
+          "402": {
+            "$ref": "#/components/responses/Problem"
+          },
+          "404": {
+            "$ref": "#/components/responses/Problem"
+          },
+          "422": {
+            "$ref": "#/components/responses/Problem"
+          },
+          "503": {
+            "$ref": "#/components/responses/Problem"
+          },
+          "401": {
+            "$ref": "#/components/responses/Problem"
+          },
+          "403": {
+            "$ref": "#/components/responses/Problem"
+          },
+          "429": {
+            "$ref": "#/components/responses/Problem"
+          },
+          "500": {
+            "$ref": "#/components/responses/Problem"
+          }
+        }
+      }
+    },
+    "/tasks": {
+      "get": {
+        "operationId": "listTasks",
+        "summary": "The jobs that can be priced in a region",
+        "parameters": [
+          {
+            "name": "region",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "example": "US-MS"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 100
+            }
+          },
+          {
+            "name": "starting_after",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "A page of tasks.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TaskList"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Problem"
+          },
+          "422": {
+            "$ref": "#/components/responses/Problem"
+          },
+          "401": {
+            "$ref": "#/components/responses/Problem"
+          },
+          "403": {
+            "$ref": "#/components/responses/Problem"
+          },
+          "429": {
+            "$ref": "#/components/responses/Problem"
+          },
+          "500": {
+            "$ref": "#/components/responses/Problem"
+          }
+        }
+      }
+    },
+    "/regions": {
+      "get": {
+        "operationId": "listRegions",
+        "summary": "Regions, their currency, language and time zone",
+        "responses": {
+          "200": {
+            "description": "The regions.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RegionList"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Problem"
+          },
+          "403": {
+            "$ref": "#/components/responses/Problem"
+          },
+          "429": {
+            "$ref": "#/components/responses/Problem"
+          },
+          "500": {
+            "$ref": "#/components/responses/Problem"
+          }
+        }
+      }
+    },
+    "/usage": {
+      "get": {
+        "operationId": "getUsage",
+        "summary": "Requests, errors, credits and p95 latency, by day or route",
+        "parameters": [
+          {
+            "name": "from",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          },
+          {
+            "name": "to",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          },
+          {
+            "name": "group_by",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "day",
+                "route"
+              ],
+              "default": "day"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Usage.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Usage"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Problem"
+          },
+          "401": {
+            "$ref": "#/components/responses/Problem"
+          },
+          "403": {
+            "$ref": "#/components/responses/Problem"
+          },
+          "429": {
+            "$ref": "#/components/responses/Problem"
+          },
+          "500": {
+            "$ref": "#/components/responses/Problem"
+          }
+        }
+      }
+    },
+    "/balance": {
+      "get": {
+        "operationId": "getBalance",
+        "summary": "Credits available, by lot",
+        "responses": {
+          "200": {
+            "description": "The balance.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Balance"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Problem"
+          },
+          "403": {
+            "$ref": "#/components/responses/Problem"
+          },
+          "429": {
+            "$ref": "#/components/responses/Problem"
+          },
+          "500": {
+            "$ref": "#/components/responses/Problem"
+          }
+        }
+      }
+    },
+    "/me": {
+      "get": {
+        "operationId": "getMe",
+        "summary": "The account and key making the call",
+        "responses": {
+          "200": {
+            "description": "The account.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Account"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Problem"
+          },
+          "403": {
+            "$ref": "#/components/responses/Problem"
+          },
+          "429": {
+            "$ref": "#/components/responses/Problem"
+          },
+          "500": {
+            "$ref": "#/components/responses/Problem"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "bearer": {
+        "type": "http",
+        "scheme": "bearer",
+        "description": "hw_live_… or hw_test_…"
+      }
+    },
+    "parameters": {
+      "IdempotencyKey": {
+        "name": "Idempotency-Key",
+        "in": "header",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "description": "A UUID works. The same key with the same body returns the first answer (with Idempotent-Replayed: true) and is charged once, for 24 hours."
+      },
+      "Version": {
+        "name": "Hometown-Version",
+        "in": "header",
+        "required": false,
+        "schema": {
+          "type": "string",
+          "example": "2026-10-05"
+        },
+        "description": "The version your code was written for. Every answer carries the version it was given in."
+      }
+    },
+    "responses": {
+      "Problem": {
+        "description": "An error, as RFC 9457 problem details. `code` says which.",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/Problem"
+            }
+          }
+        }
+      }
+    },
+    "schemas": {
+      "ErrorCode": {
+        "type": "string",
+        "enum": [
+          "api_key_expired",
+          "api_key_invalid",
+          "api_key_missing",
+          "api_key_paused",
+          "api_key_revoked",
+          "content_rejected",
+          "daily_quota_reached",
+          "idempotency_conflict",
+          "idempotency_key_reused",
+          "insufficient_credits",
+          "internal_error",
+          "invalid_request",
+          "ip_not_allowed",
+          "method_not_allowed",
+          "model_unavailable",
+          "not_found",
+          "payload_too_large",
+          "rate_limited",
+          "sandbox_daily_cap_reached",
+          "sandbox_input_on_live",
+          "scope_missing",
+          "service_unavailable",
+          "tenant_suspended",
+          "unsupported_in_region",
+          "unsupported_media_type",
+          "validation_failed"
+        ],
+        "description": "- `api_key_expired` (401): API key expired\n- `api_key_invalid` (401): API key invalid\n- `api_key_missing` (401): API key missing\n- `api_key_paused` (403): API key paused\n- `api_key_revoked` (401): API key revoked\n- `content_rejected` (422): Content rejected\n- `daily_quota_reached` (429): Daily quota reached\n- `idempotency_conflict` (409): Idempotency conflict\n- `idempotency_key_reused` (422): Idempotency key reused\n- `insufficient_credits` (402): Insufficient credits\n- `internal_error` (500): Internal error\n- `invalid_request` (400): Invalid request\n- `ip_not_allowed` (403): IP address not allowed\n- `method_not_allowed` (405): Method not allowed\n- `model_unavailable` (503): Model unavailable\n- `not_found` (404): Not found\n- `payload_too_large` (413): Payload too large\n- `rate_limited` (429): Rate limited\n- `sandbox_daily_cap_reached` (429): Sandbox daily cap reached\n- `sandbox_input_on_live` (422): Sandbox input on a live key\n- `scope_missing` (403): Scope missing\n- `service_unavailable` (503): Service unavailable\n- `tenant_suspended` (403): Tenant suspended\n- `unsupported_in_region` (422): Unsupported in region\n- `unsupported_media_type` (415): Unsupported media type\n- `validation_failed` (422): Validation failed"
+      },
+      "Problem": {
+        "type": "object",
+        "required": [
+          "type",
+          "title",
+          "status",
+          "detail",
+          "code",
+          "request_id"
+        ],
+        "properties": {
+          "type": {
+            "type": "string",
+            "format": "uri"
+          },
+          "title": {
+            "type": "string"
+          },
+          "status": {
+            "type": "integer"
+          },
+          "detail": {
+            "type": "string"
+          },
+          "instance": {
+            "type": "string"
+          },
+          "code": {
+            "$ref": "#/components/schemas/ErrorCode"
+          },
+          "param": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "errors": {
+            "type": "array",
+            "description": "Only on validation_failed: one entry per field.",
+            "items": {
+              "type": "object",
+              "properties": {
+                "param": {
+                  "type": "string"
+                },
+                "code": {
+                  "type": "string"
+                },
+                "detail": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "request_id": {
+            "type": "string",
+            "example": "req_01J8…"
+          }
+        }
+      },
+      "Message": {
+        "type": "object",
+        "required": [
+          "role",
+          "content"
+        ],
+        "properties": {
+          "role": {
+            "type": "string",
+            "enum": [
+              "customer",
+              "assistant"
+            ]
+          },
+          "content": {
+            "type": "string",
+            "maxLength": 1000
+          }
+        }
+      },
+      "Image": {
+        "type": "object",
+        "required": [
+          "data"
+        ],
+        "properties": {
+          "data": {
+            "type": "string",
+            "description": "Base64 of a JPEG, PNG or WebP, at most 5 MB."
+          },
+          "mime": {
+            "type": "string"
+          }
+        }
+      },
+      "CreateEstimate": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "input"
+        ],
+        "properties": {
+          "input": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "text": {
+                "type": "string",
+                "maxLength": 4000
+              },
+              "messages": {
+                "type": "array",
+                "maxItems": 10,
+                "items": {
+                  "$ref": "#/components/schemas/Message"
+                }
+              },
+              "images": {
+                "type": "array",
+                "maxItems": 4,
+                "items": {
+                  "$ref": "#/components/schemas/Image"
+                }
+              }
+            }
+          },
+          "region": {
+            "type": "string",
+            "description": "Defaults to the account's region."
+          },
+          "currency": {
+            "type": "string",
+            "description": "Must be the region's currency."
+          },
+          "locale": {
+            "type": "string",
+            "example": "en-US"
+          },
+          "hourly_rate": {
+            "type": "number",
+            "minimum": 1,
+            "maximum": 2000,
+            "description": "Prices at this rate (rate_source override)."
+          },
+          "crew_size": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10
+          },
+          "include_extras": {
+            "type": "boolean",
+            "default": true
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "sync"
+            ],
+            "default": "sync"
+          },
+          "end_user_id": {
+            "type": "string",
+            "maxLength": 64
+          },
+          "metadata": {
+            "type": "object",
+            "maxProperties": 20,
+            "additionalProperties": {
+              "type": "string",
+              "maxLength": 500
+            },
+            "description": "Returned as it was sent; never read by the model."
+          }
+        }
+      },
+      "FollowUp": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "input"
+        ],
+        "properties": {
+          "input": {
+            "type": "object",
+            "required": [
+              "messages"
+            ],
+            "properties": {
+              "messages": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 10,
+                "items": {
+                  "$ref": "#/components/schemas/Message"
+                }
+              }
+            }
+          },
+          "region": {
+            "type": "string"
+          },
+          "currency": {
+            "type": "string"
+          },
+          "locale": {
+            "type": "string"
+          },
+          "hourly_rate": {
+            "type": "number"
+          },
+          "crew_size": {
+            "type": "integer"
+          },
+          "include_extras": {
+            "type": "boolean"
+          },
+          "metadata": {
+            "type": "object"
+          }
+        }
+      },
+      "EstimateStatus": {
+        "type": "string",
+        "enum": [
+          "priced",
+          "needs_detail",
+          "unsupported",
+          "unclear"
+        ]
+      },
+      "Labor": {
+        "type": "object",
+        "properties": {
+          "hours": {
+            "type": "number"
+          },
+          "elapsed_hours": {
+            "type": "number"
+          },
+          "hourly_rate_cents": {
+            "type": "integer"
+          },
+          "rate_source": {
+            "type": "string",
+            "enum": [
+              "override",
+              "tenant",
+              "typical",
+              "band"
+            ]
+          },
+          "by_the_hour": {
+            "type": "boolean"
+          }
+        }
+      },
+      "Price": {
+        "type": "object",
+        "properties": {
+          "min_cents": {
+            "type": "integer"
+          },
+          "max_cents": {
+            "type": "integer"
+          }
+        }
+      },
+      "Estimate": {
+        "type": "object",
+        "required": [
+          "id",
+          "object",
+          "status",
+          "environment",
+          "created_at"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "object": {
+            "type": "string",
+            "const": "estimate"
+          },
+          "status": {
+            "$ref": "#/components/schemas/EstimateStatus"
+          },
+          "environment": {
+            "type": "string",
+            "enum": [
+              "live",
+              "test"
+            ]
+          },
+          "region": {
+            "type": "string"
+          },
+          "currency": {
+            "type": "string"
+          },
+          "locale": {
+            "type": "string"
+          },
+          "locale_fallback": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The language the steps are in when the one asked for is not available yet."
+          },
+          "task": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "properties": {
+              "slug": {
+                "type": "string"
+              },
+              "trade": {
+                "type": "string"
+              },
+              "action": {
+                "type": "string"
+              },
+              "unit": {
+                "type": "string"
+              },
+              "exact_match": {
+                "type": "boolean"
+              }
+            }
+          },
+          "scope": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "properties": {
+              "quantity": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "crew_size": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "confidence": {
+                "type": "string"
+              }
+            }
+          },
+          "labor": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/Labor"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "price": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/Price"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "calendar": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "properties": {
+              "days": {
+                "type": "integer"
+              },
+              "minutes_per_day": {
+                "type": "integer"
+              },
+              "total_minutes": {
+                "type": "integer"
+              }
+            }
+          },
+          "steps": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "text": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "extras": {
+            "type": "array",
+            "description": "Other jobs the customer mentioned, priced alike.",
+            "items": {
+              "type": "object",
+              "properties": {
+                "task": {
+                  "type": "object",
+                  "properties": {
+                    "slug": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "labor": {
+                  "$ref": "#/components/schemas/Labor"
+                },
+                "price": {
+                  "$ref": "#/components/schemas/Price"
+                }
+              }
+            }
+          },
+          "unpriced": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "question": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "On needs_detail and unclear: what to ask the customer."
+          },
+          "usage": {
+            "type": "object",
+            "properties": {
+              "model_calls": {
+                "type": "integer"
+              },
+              "credits": {
+                "type": "integer"
+              }
+            }
+          },
+          "metadata": {
+            "type": "object"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "EstimateList": {
+        "type": "object",
+        "properties": {
+          "object": {
+            "const": "list"
+          },
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Estimate"
+            }
+          },
+          "has_more": {
+            "type": "boolean"
+          }
+        }
+      },
+      "TaskList": {
+        "type": "object",
+        "properties": {
+          "object": {
+            "const": "list"
+          },
+          "data": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "slug": {
+                  "type": "string"
+                },
+                "trade": {
+                  "type": "string"
+                },
+                "action": {
+                  "type": "string"
+                },
+                "unit": {
+                  "type": "string"
+                },
+                "label": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "has_more": {
+            "type": "boolean"
+          }
+        }
+      },
+      "RegionList": {
+        "type": "object",
+        "properties": {
+          "object": {
+            "const": "list"
+          },
+          "data": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string"
+                },
+                "country": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "currency": {
+                  "type": "string"
+                },
+                "locale": {
+                  "type": "string"
+                },
+                "timezone": {
+                  "type": "string"
+                },
+                "tasks_priced": {
+                  "type": "integer"
+                }
+              }
+            }
+          },
+          "has_more": {
+            "type": "boolean"
+          }
+        }
+      },
+      "Usage": {
+        "type": "object",
+        "properties": {
+          "object": {
+            "const": "usage"
+          },
+          "from": {
+            "type": "string",
+            "format": "date"
+          },
+          "to": {
+            "type": "string",
+            "format": "date"
+          },
+          "data": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "day": {
+                  "type": "string"
+                },
+                "route": {
+                  "type": "string"
+                },
+                "requests": {
+                  "type": "integer"
+                },
+                "errors": {
+                  "type": "integer"
+                },
+                "credits": {
+                  "type": "integer"
+                },
+                "p95_latency_ms": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "Balance": {
+        "type": "object",
+        "properties": {
+          "object": {
+            "const": "balance"
+          },
+          "available": {
+            "type": "integer"
+          },
+          "lots": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "credits_total": {
+                  "type": "integer"
+                },
+                "credits_remaining": {
+                  "type": "integer"
+                },
+                "expires_at": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "format": "date-time"
+                },
+                "source": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      },
+      "Account": {
+        "type": "object",
+        "properties": {
+          "object": {
+            "const": "account"
+          },
+          "tenant": {
+            "type": "object"
+          },
+          "key": {
+            "type": "object"
+          },
+          "api_version": {
+            "type": "string"
+          },
+          "limits": {
+            "type": "object"
+          }
+        }
+      }
+    }
+  }
+}

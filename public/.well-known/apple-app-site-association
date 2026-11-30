@@ -1,0 +1,15 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["T45FA832GB.com.hometownwf.hometownWorkforce"],
+        "components": [
+          { "/": "/app/*" }
+        ]
+      }
+    ]
+  },
+  "webcredentials": {
+    "apps": ["T45FA832GB.com.hometownwf.hometownWorkforce"]
+  }
+}

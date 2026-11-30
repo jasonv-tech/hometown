@@ -1,0 +1,27 @@
+# Assets nothing references: old app captures, duplicated hero images and placeholders.
+unreferenced: public/images/app-screens/01_store_01_dashboard.png
+unreferenced: public/images/app-screens/02_store_09_estimate.png
+unreferenced: public/images/app-screens/02_store_09_estimate_screen.png
+unreferenced: public/images/app-screens/03_store_04_jobdetail.png
+unreferenced: public/images/app-screens/03_store_04_jobdetail_screen.png
+unreferenced: public/images/app-screens/04_store_03_jobs.png
+unreferenced: public/images/app-screens/05_store_08_invoices.png
+unreferenced: public/images/app-screens/05_store_08_invoices_screen.png
+unreferenced: public/images/app-screens/06_store_07_calendar.png
+unreferenced: public/images/app-screens/06_store_07_calendar_screen.png
+unreferenced: public/images/app-screens/07_store_06_booking.png
+unreferenced: public/images/app-screens/08_store_05_search.png
+unreferenced: public/images/app-screens/08_store_05_search_screen.png
+unreferenced: public/images/hero-about 2.jpg
+unreferenced: public/images/hero-contractor 2.jpg
+unreferenced: public/images/hero-howitworks 2.jpg
+unreferenced: public/images/placeholder-automatic-scheduling.png
+unreferenced: public/images/placeholder-business-management.png
+unreferenced: public/images/placeholder-scheduling.png
+unreferenced: public/images/professionals/03-1.png
+unreferenced: public/images/professionals/04-1.png
+unreferenced: public/images/professionals/05-2.png
+unreferenced: public/images/professionals/eleven.png
+unreferenced: public/images/professionals/kohls-1.png
+unreferenced: public/images/professionals/oriley.png
+unreferenced: public/images/reviews/maps_icon.png

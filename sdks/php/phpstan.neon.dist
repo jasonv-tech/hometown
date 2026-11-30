@@ -1,0 +1,48 @@
+# The highest level with strict rules, for a library that runs on PHP 8.2 to 8.4.
+includes:
+  - vendor/phpstan/phpstan-strict-rules/rules.neon
+  - vendor/phpstan/phpstan-deprecation-rules/rules.neon
+  - vendor/phpstan/phpstan-phpunit/extension.neon
+  - vendor/phpstan/phpstan-phpunit/rules.neon
+  - vendor/shipmonk/dead-code-detector/rules.neon
+  - vendor/tomasvotruba/cognitive-complexity/config/extension.neon
+  - vendor/tomasvotruba/type-coverage/config/extension.neon
+  - phar://phpstan.phar/conf/bleedingEdge.neon
+parameters:
+  level: 10
+  phpVersion:
+    min: 80200
+    max: 80499
+  paths: [src, tests]
+  treatPhpDocTypesAsCertain: false
+  checkUninitializedProperties: true
+  checkBenevolentUnionTypes: true
+  checkMissingCallableSignature: true
+  checkTooWideReturnTypesInProtectedAndPublicMethods: true
+  checkDynamicProperties: true
+  reportAnyTypeWideningInVarTag: true
+  reportWrongPhpDocTypeInVarTag: true
+  reportPossiblyNonexistentGeneralArrayOffset: true
+  reportPossiblyNonexistentConstantArrayOffset: true
+  reportAlwaysTrueInLastCondition: true
+  reportUnmatchedIgnoredErrors: true
+  shipmonkDeadCode:
+    detect:
+      deadMethods: true
+      deadConstants: true
+      deadProperties:
+        neverRead: false
+        neverWritten: true
+    # The public API carries @api: its callers live outside this package.
+    usageProviders:
+      apiPhpDoc:
+        enabled: true
+  type_coverage:
+    return: 100
+    param: 100
+    property: 100
+    # Typed class constants need PHP 8.3, and the package supports 8.2.
+    constant: 0
+  cognitive_complexity:
+    class: 50
+    function: 10

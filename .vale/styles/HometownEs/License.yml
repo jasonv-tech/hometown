@@ -1,0 +1,5 @@
+extends: existence
+message: "Nombra la licencia como 'código fuente disponible bajo la Functional Source License (FSL-1.1-MIT)'."
+level: error
+ignorecase: true
+tokens: ["código abierto", "open source", "software libre", "aprobada por la OSI"]

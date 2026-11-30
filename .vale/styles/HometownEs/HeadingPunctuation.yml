@@ -1,0 +1,6 @@
+extends: existence
+message: "Remove the trailing punctuation from the heading."
+level: error
+scope: heading
+nonword: true
+raw: ["[.!?:;]\\s*$"]

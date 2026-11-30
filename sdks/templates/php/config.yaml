@@ -1,0 +1,24 @@
+# openapi-generator config for the PHP SDK. Only the files generate.sh copies are kept: the supporting
+# files below, one resource per tag (api.mustache) and one exception per code (model.mustache). The
+# runtime (transport, retries, webhooks) is written by hand in sdks/php/src.
+generatorName: php
+apiNameSuffix: Resource
+additionalProperties:
+  invokerPackage: Hometown\Estimator
+  variableNamingConvention: camelCase
+typeMappings:
+  DateTime: string
+  date: string
+files:
+  types.mustache:
+    templateType: SupportingFiles
+    destinationFilename: Types.php
+  api_version.mustache:
+    templateType: SupportingFiles
+    destinationFilename: ApiVersion.php
+  exception_map.mustache:
+    templateType: SupportingFiles
+    destinationFilename: Exception/ExceptionMap.php
+  resource_set.mustache:
+    templateType: SupportingFiles
+    destinationFilename: Resources/ResourceSet.php

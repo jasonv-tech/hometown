@@ -1,0 +1,11 @@
+node_modules
+build
+.docusaurus
+reference
+static/errors.json
+static/scalar
+docs/errors/*.md
+i18n/es/docusaurus-plugin-content-docs/current/errors/*.md
+static/openapi
+.lighthouseci
+openapi.json

@@ -1,0 +1,8 @@
+# SPDX-FileCopyrightText: 2026 Hometown Workforce, LLC
+# SPDX-License-Identifier: FSL-1.1-MIT
+# The tools the SDK's checks run, pinned. Install into .venv:
+#   python3 -m venv .venv && .venv/bin/pip install -r requirements-dev.txt -e .
+build==1.6.1
+mypy==2.4.0
+pytest==9.1.1
+ruff==0.17.0

@@ -1,0 +1,89 @@
+{{>header}}
+
+import type { RequestOptions } from '../options.ts';
+import type { Transport } from '../transport.ts';
+import type * as Models from './models.ts';
+{{#apiInfo}}
+{{#apis}}
+{{#operations}}
+{{#operation}}
+{{#hasQueryParams}}
+
+/** Query parameters of {{vendorExtensions.x-sdk-resource}}.{{vendorExtensions.x-sdk-method}}(). */
+export interface {{vendorExtensions.x-sdk-params}} {
+{{#queryParams}}
+{{#vendorExtensions.x-sdk-doc}}
+{{#-first}}
+  /**
+{{/-first}}
+   * {{{.}}}
+{{#-last}}
+   */
+{{/-last}}
+{{/vendorExtensions.x-sdk-doc}}
+  readonly {{baseName}}?: {{>type}} | undefined;
+{{/queryParams}}
+}
+{{/hasQueryParams}}
+{{/operation}}
+
+/** Calls on {{#operation}}{{#-first}}{{vendorExtensions.x-sdk-label}}{{/-first}}{{/operation}}. */
+export class {{#operation}}{{#-first}}{{vendorExtensions.x-sdk-class}}{{/-first}}{{/operation}} {
+  readonly #transport: Transport;
+
+  /** @internal */
+  constructor(transport: Transport) {
+    this.#transport = transport;
+  }
+{{#operation}}
+
+  /**
+   * {{{vendorExtensions.x-sdk-summary}}}.
+{{#vendorExtensions.x-sdk-notes}}
+{{#-first}}
+   *
+{{/-first}}
+   * {{{.}}}
+{{/vendorExtensions.x-sdk-notes}}
+   */
+  {{vendorExtensions.x-sdk-method}}({{#pathParams}}{{baseName}}: string, {{/pathParams}}{{#bodyParam}}body{{^required}}?{{/required}}: Models.{{{dataType}}}, {{/bodyParam}}{{#hasQueryParams}}params: {{vendorExtensions.x-sdk-params}} = {}, {{/hasQueryParams}}options: RequestOptions = {}): Promise<{{#returnType}}Models.{{{.}}}{{/returnType}}{{^returnType}}void{{/returnType}}> {
+    return this.#transport.request(
+      {
+        method: '{{httpMethod}}',
+        path: '{{{path}}}',
+{{#hasPathParams}}
+        pathParams: { {{#pathParams}}{{baseName}}{{^-last}}, {{/-last}}{{/pathParams}} },
+{{/hasPathParams}}
+{{#hasQueryParams}}
+        query: params,
+{{/hasQueryParams}}
+{{#bodyParam}}
+        body,
+{{/bodyParam}}
+        idempotent: {{vendorExtensions.x-sdk-idempotent}},
+      },
+      options,
+    );
+  }
+{{/operation}}
+}
+{{/operations}}
+{{/apis}}
+
+/** One property per resource; the client extends it. */
+export abstract class Resources {
+{{#apis}}
+{{#operations}}
+  readonly {{#operation}}{{#-first}}{{vendorExtensions.x-sdk-resource}}: {{vendorExtensions.x-sdk-class}}{{/-first}}{{/operation}};
+{{/operations}}
+{{/apis}}
+
+  protected constructor(transport: Transport) {
+{{#apis}}
+{{#operations}}
+    {{#operation}}{{#-first}}this.{{vendorExtensions.x-sdk-resource}} = new {{vendorExtensions.x-sdk-class}}(transport);{{/-first}}{{/operation}}
+{{/operations}}
+{{/apis}}
+  }
+}
+{{/apiInfo}}

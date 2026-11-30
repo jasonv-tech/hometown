@@ -1,0 +1,13 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.hometown.wfskills",
+      "sha256_cert_fingerprints": [
+        "C5:DF:0C:A0:E0:53:BB:00:D5:96:15:D2:E8:92:8F:81:3B:54:82:7E:94:3D:46:98:BB:68:5C:1C:44:BB:D4:9F",
+        "F6:98:D4:1E:BE:70:B9:C3:C1:CF:85:35:B9:17:88:2B:E5:9D:D1:2E:7D:6B:EC:0B:E5:87:44:54:D8:54:36:4C"
+      ]
+    }
+  }
+]

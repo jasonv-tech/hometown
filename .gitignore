@@ -1,0 +1,58 @@
+*.log
+.DS_Store
+# Every .env variant, not a list of the three somebody thought of.
+#
+# A backup called .env.backup-manual was committed on 28-Aug with a live
+# OpenAI key in it, because the list below happened not to name that suffix.
+# The rule is the shape of the filename, not the ones we remember. The one
+# exception is the template, which holds placeholders only.
+.env
+.env.*
+!.env.example
+!.env.staging.example
+!.env.community.example
+.phpactor.json
+.phpunit.result.cache
+/.fleet
+/.idea
+/.nova
+/.phpunit.cache
+/.vscode
+/.zed
+/auth.json
+/node_modules
+/public/build
+/public/hot
+/public/storage
+/storage/*.key
+/storage/pail
+/vendor
+Homestead.json
+Homestead.yaml
+npm-debug.log
+Thumbs.db
+yarn-error.log
+/playwright-report
+/test-results
+/playwright/.cache
+
+# Internal planning docs stay out of git; the audit stories of tests/Feature/Audit are versioned
+/docs/internal/*
+!/docs/internal/audit/
+.playwright-mcp/
+/wfskills_local
+
+# Quality tools installed apart from the app (see scripts/quality/tools/*/composer.json)
+/scripts/quality/tools/*/vendor/
+/scripts/quality/tools/*/vendor
+/scripts/quality/tools/*/composer.lock.bak
+/scripts/quality/tools/bin/
+/scripts/quality/tools/bin
+/.deptrac.cache
+/openapitools.json
+/logs hoy
+/popup.html
+/*.png
+/generate_all_*.sh
+/storage/.translator.cache/
+/phpstan-baseline.candidate.php

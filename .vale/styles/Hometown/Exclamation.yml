@@ -1,0 +1,5 @@
+extends: existence
+message: "Remove the exclamation mark."
+level: error
+nonword: true
+raw: ["[!\\x{00A1}]"]

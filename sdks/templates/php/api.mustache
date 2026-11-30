@@ -1,0 +1,74 @@
+{{>header}}
+
+namespace Hometown\Estimator\Resources;
+
+use Hometown\Estimator\Http\Operation;
+use Hometown\Estimator\Http\Transport;
+
+{{#operations}}
+/**
+ * Calls on {{#operation}}{{#-first}}{{vendorExtensions.x-sdk-label}}{{/-first}}{{/operation}}.
+ *
+ * @api
+{{#imports}}
+{{#-first}}
+ *
+{{/-first}}
+ * @phpstan-import-type {{{classname}}} from \Hometown\Estimator\Types
+{{/imports}}
+ */
+final readonly class {{classname}}
+{
+    public function __construct(private Transport $transport) {}
+{{#operation}}
+
+    /**
+     * {{{vendorExtensions.x-sdk-summary}}}.
+{{#vendorExtensions.x-sdk-notes}}
+{{#-first}}
+     *
+{{/-first}}
+     * {{{.}}}
+{{/vendorExtensions.x-sdk-notes}}
+     *
+{{#bodyParam}}
+     * @param {{{baseType}}}{{^required}}|null{{/required}} $body
+{{/bodyParam}}
+{{#queryParams}}
+     * @param {{>type}}|null ${{paramName}}
+{{/queryParams}}
+     * @param {{=<% %>=}}array{<%#vendorExtensions.x-sdk-idempotent%>idempotency_key?: string, <%/vendorExtensions.x-sdk-idempotent%>timeout?: float}<%={{ }}=%> $options
+{{#returnType}}
+     *
+     * @return {{{returnBaseType}}}
+{{/returnType}}
+     */
+    public function {{vendorExtensions.x-sdk-method}}({{#pathParams}}string ${{paramName}}, {{/pathParams}}{{#bodyParam}}{{^required}}?{{/required}}array $body{{^required}} = null{{/required}}, {{/bodyParam}}{{#queryParams}}{{#isInteger}}?int{{/isInteger}}{{#isBoolean}}?bool{{/isBoolean}}{{#isNumber}}?float{{/isNumber}}{{^isInteger}}{{^isBoolean}}{{^isNumber}}?string{{/isNumber}}{{/isBoolean}}{{/isInteger}} ${{paramName}} = null, {{/queryParams}}array $options = []): {{#returnType}}array{{/returnType}}{{^returnType}}void{{/returnType}}
+    {
+{{#returnType}}
+        /** @var {{{returnBaseType}}} $answer */
+{{/returnType}}
+        {{#returnType}}$answer = {{/returnType}}$this->transport->request(new Operation(
+            method: '{{httpMethod}}',
+            path: '{{{path}}}',
+{{#hasPathParams}}
+            pathParams: [{{#pathParams}}'{{baseName}}' => ${{paramName}}{{^-last}}, {{/-last}}{{/pathParams}}],
+{{/hasPathParams}}
+{{#hasQueryParams}}
+            query: [{{#queryParams}}'{{baseName}}' => ${{paramName}}{{^-last}}, {{/-last}}{{/queryParams}}],
+{{/hasQueryParams}}
+{{#bodyParam}}
+            body: $body,
+{{/bodyParam}}
+{{#vendorExtensions.x-sdk-idempotent}}
+            idempotent: true,
+{{/vendorExtensions.x-sdk-idempotent}}
+        ), $options);
+{{#returnType}}
+
+        return $answer;
+{{/returnType}}
+    }
+{{/operation}}
+}
+{{/operations}}

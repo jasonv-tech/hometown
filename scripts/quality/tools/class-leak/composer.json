@@ -1,0 +1,12 @@
+{
+    "name": "hometown/quality-class-leak",
+    "description": "class-leak, kept apart: it replaces Symfony polyfills and would otherwise enter the production lock.",
+    "license": "proprietary",
+    "require": {
+        "php": "^8.4",
+        "tomasvotruba/class-leak": "2.2.4"
+    },
+    "config": {
+        "sort-packages": true
+    }
+}
